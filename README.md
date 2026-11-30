@@ -22,7 +22,7 @@
 <table>
 <tr>
 <td width="21%" align="center" valign="middle">
-<img src="assets/ds9-logo.png" width="120" alt="Original DS9 logo"/>
+<img src="assets/ds9.png" width="120" alt="Original DS9 logo"/>
 </td>
 <td width="79%" valign="middle">
 <h3>Built around real problems.</h3>

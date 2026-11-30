@@ -22,7 +22,7 @@
 <table>
 <tr>
 <td width="21%" align="center" valign="middle">
-<img src="assets/ds9-logo-clean.png" width="120" alt="DS9 logo"/></td>
+<img src="assets/DS9.png" width="120" alt="DS9 logo"/></td>
 <td width="79%" valign="middle">
 <h3>Built around real problems.</h3>
 <p>Digital Solution9 is a portfolio of software experiments and engineering case studies focused on clear interfaces, predictable workflows and dependable backend behaviour.</p>

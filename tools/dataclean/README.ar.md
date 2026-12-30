@@ -2,6 +2,10 @@
 
 # DS9 DataClean — أداة مجانية لفحص جودة بيانات CSV
 
+
+![مخطط آلية عمل الأداة](portfolio-cover.svg)
+
+
 [English edition](README.md) · [تحميل الأداة](https://raw.githubusercontent.com/shakaleita/Shakaleita/main/tools/dataclean/dataclean.py) · [نتائج الاختبارات](https://github.com/shakaleita/Shakaleita/actions/workflows/dataclean.yml)
 
 **اكتشف مشكلات بياناتك قبل استيرادها إلى نظام جديد.**

@@ -6,13 +6,16 @@
 
 [English edition](README.md) · [استكشف معرض البرمجيات الكامل](https://digitalsolution9.com/ar/%d8%a3%d9%84%d8%a3%d8%b9%d9%85%d8%a7%d9%84-%d8%a7%d9%84%d8%b3%d8%a7%d8%a8%d9%82%d8%a9/software-directory-ar/) · [الموقع الرسمي](https://digitalsolution9.com/) · [معرض تطبيقات .NET](https://digitalsolution9.com/ar/%d8%a3%d9%84%d8%a3%d8%b9%d9%85%d8%a7%d9%84-%d8%a7%d9%84%d8%b3%d8%a7%d8%a8%d9%82%d8%a9/dotnet-engineering-ar/)
 
-## برمجيات مجانية للجميع
+## أدوات مجانية للجميع
 
-**BackupCheck — تحقق من سلامة نسخك الاحتياطية.**
+**أدوات عملية، وخصوصية أولاً، دون اشتراك.**
 
-أداة محلية مجانية لمقارنة الملفات واكتشاف الاختلافات دون رفع البيانات إلى الإنترنت. تتوفر واجهة إنجليزية وخيار عربي لواجهة سطح المكتب، مع بقاء بعض التفاصيل التقنية والتقارير بالإنجليزية. لا تغني الأداة عن اختبار الاستعادة الفعلي.
+- **BackupCheck 1.3:** التحقق من سلامة النسخ الاحتياطية باستخدام SHA-256، ومتابعة تقدم الفحص وإصدار التقارير. [الدليل العربي](tools/backupcheck/README.ar.md)
+- **DataClean 1.0:** فحص ملفات CSV قبل استيرادها، وكشف التكرار والخلايا الفارغة والسجلات غير المتسقة والقيم التي تشبه الصيغ. [الدليل العربي](tools/dataclean/README.ar.md)
 
-[تحميل BackupCheck](https://raw.githubusercontent.com/shakaleita/Shakaleita/main/tools/backupcheck/backupcheck.py) · [الدليل العربي](tools/backupcheck/README.ar.md)
+تعمل الأدوات محلياً، مع واجهات عربية وإنجليزية مستقلة. تتطلب حزم الشفرة تثبيت Python. لا تُعدّ بديلاً عن أنظمة الاستعادة أو حوكمة البيانات الشاملة.
+
+[أدوات الحلول الرقمية 9](https://digitalsolution9.com/ar/%d8%a3%d9%84%d8%a3%d8%b9%d9%85%d8%a7%d9%84-%d8%a7%d9%84%d8%b3%d8%a7%d8%a8%d9%82%d8%a9/free-tools-ar/) · [حزم الشفرة ونتائج البناء](https://github.com/shakaleita/Shakaleita/actions/workflows/free-tools-packages.yml)
 
 ## دليل المشاريع العامة
 

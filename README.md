@@ -33,7 +33,7 @@
 
 <table>
 <tr>
-<td width="33%" align="center"><strong>31</strong><br/><sub>PUBLIC CODE PROJECTS</sub></td>
+<td width="33%" align="center"><strong>39</strong><br/><sub>PUBLIC CODE PROJECTS</sub></td>
 <td width="34%" align="center"><strong>6</strong><br/><sub>FEATURED SYSTEMS</sub></td>
 <td width="33%" align="center"><strong>3</strong><br/><sub>DOCUMENTED ENGINEERING CASES</sub></td>
 </tr>
@@ -102,7 +102,7 @@ A visual overview of the **21 original public code repositories** by project are
 <img src="assets/motion-technology-stacks.svg" width="100%" alt="Animated bar chart of primary technology stacks: 10 React and FastAPI, 4 Node and Express, 4 Python-first tools, 2 Laravel, 1 legacy integration." />
 </div>
 
-<sub>Each of the 21 original public projects is counted once per chart; the 10 newer .NET engineering examples are listed separately. Classification is based on the linked repository descriptions. Animated vector graphics use SVG motion rather than embedded JavaScript or a GIF.</sub>
+<sub>Each of the 21 original public projects is counted once per chart; the 18 newer .NET engineering examples are listed separately. Classification is based on the linked repository descriptions. Animated vector graphics use SVG motion rather than embedded JavaScript or a GIF.</sub>
 
 ## Engineering workflows
 
@@ -128,7 +128,7 @@ Three documented systems expressed as animated process diagrams. The movement fo
 
 ## Project directory
 
-<sub>The remaining 15 public code repositories are grouped here. Together with the six featured projects, this section covers the original 21 public projects. The ten .NET examples appear in the engineering lab below.</sub>
+<sub>The remaining 15 public code repositories are grouped here. Together with the six featured projects, this section covers the original 21 public projects. The eighteen .NET examples appear in the engineering lab below.</sub>
 
 ### 01 — Business systems & operations
 
@@ -260,7 +260,7 @@ Products built around better access to information and smoother digital experien
 
 ## .NET engineering lab
 
-Ten independent C# / .NET domain-core modernization examples, each with executable regression checks and a GitHub Actions workflow. These are bounded early-stage demonstrations, not the full legacy applications or production services. Build verification remains pending. Archived code is separate pending provenance and security review.
+Eighteen independent C# / .NET 10 domain-core modernization examples across education, healthcare, hospitality, inventory, property and business operations. Each includes executable regression checks, engineering notes and a GitHub Actions workflow. All 18 initial domain-check workflows reported success. These are bounded in-memory demonstrations, not the full legacy applications or production services. Archived code is separate pending provenance and security review.
 
 | Project | Engineering focus |
 | :-- | :-- |
@@ -274,6 +274,15 @@ Ten independent C# / .NET domain-core modernization examples, each with executab
 | [Pharmacy POS](https://github.com/shakaleita/Pharmacy-point-of-sale) | Stock-aware checkout |
 | [CRM](https://github.com/shakaleita/Customer-relationship-management) | Deal stages and forecasting |
 | [Fingerprint attendance](https://github.com/shakaleita/Fingerprint-attendance) | Event deduplication; no biometric capture |
+
+| [Hotel management](https://github.com/shakaleita/Hotel-management-system) | Room booking conflicts and stay pricing |
+| [Inventory management](https://github.com/shakaleita/Inventory-management) | Atomic stock transfers and replay protection |
+| [Library management](https://github.com/shakaleita/Library-management-system) | Exclusive book loans and overdue tracking |
+| [School administration](https://github.com/shakaleita/School-administration) | Attendance corrections and revision history |
+| [Online teaching](https://github.com/shakaleita/Online-teaching-system) | Lesson prerequisites and learner progress |
+| [Property management](https://github.com/shakaleita/Property-management-system) | Exclusive property holds and expiry |
+| [Retail POS](https://github.com/shakaleita/Retail-point-of-sale) | Idempotent checkout and stock integrity |
+| [Sales management](https://github.com/shakaleita/Sales-management-system) | Order states and partial payment reconciliation |
 
 [Explore the DS9 .NET portfolio](https://digitalsolution9.com/portfolio/dotnet-engineering/)
 

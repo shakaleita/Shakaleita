@@ -8,6 +8,8 @@
 
 ## أدوات مجانية للجميع
 
+<table><tr><td width="50%"><a href="tools/backupcheck/README.ar.md"><img src="tools/backupcheck/portfolio-cover.svg" width="100%" alt="مخطط أداة التحقق من النسخ الاحتياطية"/></a></td><td width="50%"><a href="tools/dataclean/README.ar.md"><img src="tools/dataclean/portfolio-cover.svg" width="100%" alt="مخطط أداة فحص جودة البيانات"/></a></td></tr></table>
+
 ### جرّب الأداة دون تثبيت
 
 **بياناتك على جهازك، والقرار لك.**

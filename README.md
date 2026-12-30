@@ -1,4 +1,4 @@
-[**العربية — Arabic edition**](README.ar.md) · **English edition**
+[**العربية — Arabic edition**](README.ar.md) · **English edition** · [Explore the complete software directory](https://digitalsolution9.com/portfolio/software-directory/)
 
 <!-- Digital Solution9 | GitHub profile -->
 <div align="center">

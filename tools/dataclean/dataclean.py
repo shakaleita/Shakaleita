@@ -176,6 +176,100 @@ def render(report, lang="en"):
 def demo():
     return parse(b"id,amount,note\n1,20,ok\n1,20,ok\n2,,=DEMO\n3,99\n")
 
+def gui(lang="en"):
+    import tkinter as tk
+    from tkinter import filedialog, messagebox, ttk
+    import threading
+    import queue
+    ar=lang=="ar"
+    tr=lambda en,a:a if ar else en
+    anchor="e" if ar else "w"
+    root=tk.Tk()
+    root.title("DS9 DataClean | "+tr("CSV quality audit","فحص جودة البيانات"))
+    root.geometry("850x680")
+    root.minsize(580,520)
+    box=ttk.Frame(root,padding=22)
+    box.pack(fill="both",expand=True)
+    ttk.Label(box,text=tr("Know your data before importing it.","اكتشف مشكلات بياناتك قبل استيرادها."),font=("TkDefaultFont",20,"bold"),wraplength=760).pack(anchor=anchor)
+    ttk.Label(box,text=tr("Local CSV checks. No uploads and no source edits.","فحص محلي لملفات CSV دون رفع البيانات أو تعديل الملف."),wraplength=760).pack(anchor=anchor,pady=(4,18))
+    selected=tk.StringVar()
+    delim=tk.StringVar(value=tr("Comma","فاصلة"))
+    choices={tr("Comma","فاصلة"):",",tr("Semicolon","فاصلة منقوطة"):";",tr("Tab","جدولة"):"\t",tr("Pipe","خط عمودي"):"|"}
+    ttk.Label(box,text=tr("CSV file","ملف CSV")).pack(anchor=anchor)
+    row=ttk.Frame(box);row.pack(fill="x",pady=(4,12))
+    entry=ttk.Entry(row,textvariable=selected);entry.pack(side="left",fill="x",expand=True)
+    def browse():
+        path=filedialog.askopenfilename(parent=root,filetypes=[("CSV","*.csv"),(tr("All files","جميع الملفات"),"*")])
+        if path:selected.set(path)
+    picker=ttk.Button(row,text=tr("Browse","استعراض"),command=browse);picker.pack(side="left",padx=8)
+    ttk.Label(box,text=tr("Delimiter","الفاصل")).pack(anchor=anchor)
+    combo=ttk.Combobox(box,textvariable=delim,values=list(choices),state="readonly");combo.pack(anchor=anchor,pady=(4,12))
+    status=tk.StringVar(value=tr("Select a CSV or try the fictional demo.","اختر ملف CSV أو جرّب المثال الاصطناعي."))
+    ttk.Label(box,textvariable=status,wraplength=760).pack(anchor=anchor,pady=(4,8))
+    meter=ttk.Progressbar(box,mode="indeterminate");meter.pack(fill="x",pady=(0,8))
+    output=tk.Text(box,wrap="word",height=12,state="disabled");output.pack(fill="both",expand=True)
+    result=None
+    events=queue.Queue()
+    def show(value):
+        output.configure(state="normal");output.delete("1.0","end");output.insert("1.0",value)
+        if ar:output.tag_configure("rtl",justify="right");output.tag_add("rtl","1.0","end")
+        output.configure(state="disabled")
+    def run(sample=False):
+        nonlocal result
+        path=selected.get().strip()
+        if not sample and not path:
+            messagebox.showwarning("DataClean",tr("Select a CSV file.","اختر ملف CSV."),parent=root);return
+        delimiter=choices[delim.get()]
+        result=None
+        for w in (entry,picker,combo,start,example,export):w.configure(state="disabled")
+        meter.start(12);status.set(tr("Auditing locally…","جارٍ الفحص محلياً…"));show("")
+        def worker():
+            try:events.put((demo() if sample else audit(path,delimiter),None))
+            except Exception as exc:events.put((None,str(exc)))
+        threading.Thread(target=worker,daemon=True).start()
+    def poll():
+        nonlocal result
+        try:
+            report,error=events.get_nowait()
+            meter.stop()
+            for w in (entry,picker,start,example):w.configure(state="normal")
+            combo.configure(state="readonly")
+            if error:status.set(tr("Audit stopped.","توقف الفحص."));show(error)
+            else:
+                result=report
+                states={"NO_DATA":tr("No data records","لا توجد سجلات بيانات"),"REVIEW":tr("Review recommended","توجد ملاحظات"),"NO_FINDINGS":tr("No configured findings","لا توجد ملاحظات ضمن نطاق الفحص")}
+                status.set(states[report["status"]])
+                f=report["record_findings"]
+                lines=[f"{tr('Records','السجلات')}: {report['data_records']:,}",
+                       f"{tr('Columns','الأعمدة')}: {report['columns']:,}",
+                       f"{tr('Inconsistent records','السجلات غير المتسقة')}: {f['ragged_records']:,}",
+                       f"{tr('Repeated records','السجلات المكررة')}: {f['duplicate_records']:,}",
+                       f"{tr('Blank records','السجلات الفارغة')}: {f['blank_records']:,}",
+                       f"{tr('Formula-like cells','الخلايا التي تشبه الصيغ')}: {report['formula_like_cells_including_header']:,}",
+                       f"{tr('Blank cells in well-shaped records','الخلايا الفارغة في السجلات المتسقة')}: {sum(x['blank_cells'] for x in report['column_profiles']):,}",
+                       tr("Export a report for column profiles and example record numbers.","صدّر التقرير لعرض إحصاءات الأعمدة وأرقام السجلات.")]
+                show("\n".join(lines));export.configure(state="normal")
+        except queue.Empty:pass
+        root.after(100,poll)
+    def save():
+        if result is None:return
+        dest=filedialog.asksaveasfilename(parent=root,defaultextension=".html",filetypes=[("HTML","*.html"),("JSON","*.json")])
+        if not dest:return
+        try:
+            suffix=Path(dest).suffix.lower()
+            if suffix not in (".html",".json"):raise ValueError("Choose an HTML or JSON extension.")
+            data=render(result,lang).encode("utf-8") if suffix==".html" else (json.dumps(result,ensure_ascii=True,indent=2)+"\n").encode("utf-8")
+            save_report(dest,data)
+            messagebox.showinfo("DataClean",tr("Report saved. Keep business statistics private.","تم حفظ التقرير. احتفظ بإحصاءات العمل في مكان خاص."),parent=root)
+        except (ValueError,OSError) as exc:messagebox.showerror("DataClean",str(exc),parent=root)
+    buttons=ttk.Frame(box);buttons.pack(fill="x",pady=(12,0))
+    start=ttk.Button(buttons,text=tr("Audit CSV","فحص الملف"),command=run);start.pack(side="left")
+    example=ttk.Button(buttons,text=tr("Try demo","جرّب المثال"),command=lambda:run(True));example.pack(side="left",padx=8)
+    export=ttk.Button(buttons,text=tr("Export report","تصدير التقرير"),command=save,state="disabled");export.pack(side="left")
+    ttk.Label(box,text=tr("Findings need review. This is not malware detection or automated data repair.","تحتاج الملاحظات إلى مراجعة. الأداة لا تكشف البرمجيات الخبيثة ولا تصلح البيانات آلياً."),wraplength=760).pack(anchor=anchor,pady=(12,0))
+    root.after(100,poll);root.mainloop()
+    return 0
+
 class Checks(unittest.TestCase):
     def test_clean(self):
         r=parse(b"id,name\n1,A\n2,B\n")
@@ -250,18 +344,20 @@ def main():
         sub.add_argument("--json",dest="json_path")
         sub.add_argument("--html",dest="html_path")
         sub.add_argument("--lang",choices=["en","ar"],default="en")
+    g=subs.add_parser("gui");g.add_argument("--lang",choices=["en","ar"],default="en")
     subs.add_parser("self-test")
     args=p.parse_args()
     try:
         if args.command=="self-test":
             return 0 if unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(Checks)).wasSuccessful() else 2
+        if args.command=="gui":return gui(args.lang)
         report=demo() if args.command=="demo" else audit(args.csv_file,DELIMITERS[args.delimiter])
         data=(json.dumps(report,ensure_ascii=True,indent=2)+"\n").encode("utf-8")
         if args.json_path:save_report(args.json_path,data)
         if args.html_path:save_report(args.html_path,render(report,args.lang).encode("utf-8"))
         print(data.decode("ascii"))
         return 0 if args.command=="demo" or report["status"]=="NO_FINDINGS" else 1
-    except (OSError,ValueError,UnicodeError) as exc:
+    except (OSError,ValueError,UnicodeError,ImportError) as exc:
         print("Audit stopped: "+str(exc),file=sys.stderr)
         return 2
 

@@ -13,7 +13,7 @@ import sys
 import tempfile
 import unittest
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 LIMIT = 200_000
 MAX_MANIFEST = 100 * 1024 * 1024
 CHUNK = 1024 * 1024
@@ -251,24 +251,72 @@ def summary(report, maximum=30):
 def exit_code(report):
     return {"MATCH": 0, "DIFFERENT": 1, "INCOMPLETE": 2, "EMPTY": 2}[report["status"]]
 
-def gui():
+AR_GUI = {
+    "DS9 BackupCheck | Verify your backup": "DS9 BackupCheck | التحقق من النسخ الاحتياطية",
+    "Your backup deserves proof.": "اطمئن إلى سلامة نسخك الاحتياطية.",
+    "Compare an original folder and its backup with SHA-256. No files are uploaded, copied or deleted.": "قارن المجلد الأصلي بنسخته الاحتياطية باستخدام SHA-256 دون رفع الملفات أو تعديلها أو حذفها.",
+    "Original / trusted reference": "المجلد الأصلي الموثوق",
+    "Backup / restored folder": "النسخة الاحتياطية أو المجلد المستعاد",
+    "Browse": "استعراض",
+    "Choose two separate folders to begin.": "اختر مجلدين منفصلين للبدء.",
+    "Verification could not complete.": "تعذّر إكمال التحقق.",
+    "Verification result: ": "نتيجة التحقق: ",
+    "Choose folders": "اختيار المجلدات",
+    "Select both folders.": "يرجى اختيار المجلدين.",
+    "Reading selected files locally. Large backups may take time.": "يجري فحص الملفات محلياً. قد يستغرق فحص النسخ الكبيرة بعض الوقت.",
+    "Verification in progress...": "جارٍ التحقق من الملفات...",
+    "HTML report": "تقرير HTML",
+    "JSON report": "تقرير JSON",
+    "Saved": "تم الحفظ",
+    "Report saved. It may contain private filenames.": "تم حفظ التقرير. قد يحتوي على أسماء ملفات خاصة.",
+    "Not saved": "لم يُحفظ التقرير",
+    "Verify backup": "تحقق من النسخة",
+    "Export report": "تصدير التقرير",
+    "A match is not a complete restore test. Keep the trusted original and test recovery separately.": "تطابق الملفات ليس اختبار استعادة كاملاً. احتفظ بالأصل الموثوق واختبر الاستعادة بصورة مستقلة."
+}
+AR_STATUS = {"MATCH":"متطابقة","DIFFERENT":"توجد اختلافات","INCOMPLETE":"فحص غير مكتمل","EMPTY":"لا توجد ملفات"}
+
+def localized_summary(report, language):
+    if language == "en":
+        return summary(report)
+    lines = [
+        "نتيجة التحقق: " + AR_STATUS[report["status"]],
+        f"الملفات المتطابقة: {report['matched']:,} من {report['expected_files']:,}",
+        f"المفقودة: {len(report['missing']):,} | المعدّلة: {len(report['changed']):,} | الإضافية: {len(report['extra']):,}",
+        f"مشكلات الفحص: {len(report['reference_issues']) + len(report['backup_issues']):,}",
+        "تقتصر المقارنة على محتوى الملفات العادية ومساراتها النسبية."
+    ]
+    for label, key in (("مفقود","missing"),("معدّل","changed"),("إضافي","extra")):
+        for name in report[key][:30]:
+            lines.append(f"{label}: {name!r}")
+        if len(report[key]) > 30:
+            lines.append(f"نتائج إضافية: {len(report[key])-30:,}؛ صدّر تقرير JSON لعرضها.")
+    for key in ("reference_issues","backup_issues"):
+        for issue in report[key][:30]:
+            lines.append(f"لم يتم التحقق: {issue['path']!r}: {issue['reason']!r}")
+    return "\n".join(lines)
+
+def gui(language="en"):
+    def tr(value):
+        return AR_GUI.get(value,value) if language == "ar" else value
+    anchor = "e" if language == "ar" else "w"
     import tkinter as tk
     from tkinter import filedialog, messagebox, ttk
     import threading
     import queue
     updates = queue.Queue()
     root = tk.Tk()
-    root.title("DS9 BackupCheck | Verify your backup")
+    root.title(tr("DS9 BackupCheck | Verify your backup"))
     root.geometry("850x660")
     root.minsize(580, 500)
     outer = ttk.Frame(root, padding=22)
     outer.pack(fill="both", expand=True)
-    ttk.Label(outer, text="Your backup deserves proof.", font=("TkDefaultFont", 22, "bold")).pack(anchor="w")
-    ttk.Label(outer, text="Compare an original folder and its backup with SHA-256. No files are uploaded, copied or deleted.", wraplength=760).pack(anchor="w", pady=(4,18))
+    ttk.Label(outer, text=tr("Your backup deserves proof."), font=("TkDefaultFont", 22, "bold")).pack(anchor=anchor)
+    ttk.Label(outer, text=tr("Compare an original folder and its backup with SHA-256. No files are uploaded, copied or deleted."), wraplength=760).pack(anchor=anchor, pady=(4,18))
     source, backup = tk.StringVar(), tk.StringVar()
     controls = []
-    for label, var in (("Original / trusted reference", source), ("Backup / restored folder", backup)):
-        ttk.Label(outer, text=label).pack(anchor="w")
+    for label, var in ((tr("Original / trusted reference"), source), (tr("Backup / restored folder"), backup)):
+        ttk.Label(outer, text=label).pack(anchor=anchor)
         row = ttk.Frame(outer)
         row.pack(fill="x", pady=(3,10))
         entry = ttk.Entry(row, textvariable=var)
@@ -276,12 +324,12 @@ def gui():
         def browse(v=var):
             chosen = filedialog.askdirectory(parent=root, mustexist=True)
             if chosen: v.set(chosen)
-        btn = ttk.Button(row, text="Browse", command=browse)
+        btn = ttk.Button(row, text=tr("Browse"), command=browse)
         btn.pack(side="left", padx=(8,0))
         controls.extend([entry,btn])
-    status = tk.StringVar(value="Choose two separate folders to begin.")
+    status = tk.StringVar(value=tr("Choose two separate folders to begin."))
     result = {"report": None, "roots": None}
-    ttk.Label(outer, textvariable=status, wraplength=760).pack(anchor="w", pady=(6,8))
+    ttk.Label(outer, textvariable=status, wraplength=760).pack(anchor=anchor, pady=(6,8))
     text = tk.Text(outer, wrap="word", height=15, state="disabled", font=("TkFixedFont", 10))
     text.pack(fill="both", expand=True)
     buttons = ttk.Frame(outer)
@@ -290,29 +338,32 @@ def gui():
         text.configure(state="normal")
         text.delete("1.0", "end")
         text.insert("1.0", value)
+        if language == "ar":
+            text.tag_configure("rtl",justify="right")
+            text.tag_add("rtl","1.0","end")
         text.configure(state="disabled")
     def finish(report, error, roots):
         for widget in controls: widget.configure(state="normal")
         run.configure(state="normal")
         if error:
-            status.set("Verification could not complete.")
+            status.set(tr("Verification could not complete."))
             display(str(error))
         else:
             result.update(report=report, roots=roots)
-            status.set("Verification result: " + report["status"])
-            display(summary(report))
+            status.set(tr("Verification result: ") + (AR_STATUS[report["status"]] if language == "ar" else report["status"]))
+            display(localized_summary(report,language))
             export.configure(state="normal")
     def start():
         roots = (source.get().strip(), backup.get().strip())
         if not all(roots):
-            messagebox.showwarning("Choose folders", "Select both folders.", parent=root)
+            messagebox.showwarning(tr("Choose folders"), tr("Select both folders."), parent=root)
             return
         result.update(report=None, roots=None)
         export.configure(state="disabled")
         run.configure(state="disabled")
         for widget in controls: widget.configure(state="disabled")
-        status.set("Reading selected files locally. Large backups may take time.")
-        display("Verification in progress...")
+        status.set(tr("Reading selected files locally. Large backups may take time."))
+        display(tr("Verification in progress..."))
         def work():
             try:
                 report = compare_dirs(*roots)
@@ -321,18 +372,18 @@ def gui():
                 updates.put((None,str(exc),roots))
         threading.Thread(target=work, daemon=True).start()
     def export_report():
-        path = filedialog.asksaveasfilename(parent=root, defaultextension=".html", filetypes=[("HTML report", "*.html"), ("JSON report", "*.json")])
+        path = filedialog.asksaveasfilename(parent=root, defaultextension=".html", filetypes=[(tr("HTML report"), "*.html"), (tr("JSON report"), "*.json")])
         if path:
             try:
                 (save_html if Path(path).suffix.lower()==".html" else save_new)(path, result["report"], result["roots"])
-                messagebox.showinfo("Saved", "Report saved. It may contain private filenames.", parent=root)
+                messagebox.showinfo(tr("Saved"), tr("Report saved. It may contain private filenames."), parent=root)
             except (OSError, ValueError) as exc:
-                messagebox.showerror("Not saved", str(exc), parent=root)
-    run = ttk.Button(buttons, text="Verify backup", command=start)
+                messagebox.showerror(tr("Not saved"), str(exc), parent=root)
+    run = ttk.Button(buttons, text=tr("Verify backup"), command=start)
     run.pack(side="left")
-    export = ttk.Button(buttons, text="Export report", command=export_report, state="disabled")
+    export = ttk.Button(buttons, text=tr("Export report"), command=export_report, state="disabled")
     export.pack(side="left", padx=10)
-    ttk.Label(outer, text="A match is not a complete restore test. Keep the trusted original and test recovery separately.", wraplength=760).pack(anchor="w", pady=(10,0))
+    ttk.Label(outer, text=tr("A match is not a complete restore test. Keep the trusted original and test recovery separately."), wraplength=760).pack(anchor=anchor, pady=(10,0))
     def poll():
         try:
             while True: finish(*updates.get_nowait())
@@ -417,6 +468,10 @@ class Checks(unittest.TestCase):
         save_html(target,r,[self.a,self.b])
         with self.assertRaises(FileExistsError): save_html(target,r,[self.a,self.b])
         with self.assertRaises(ValueError): save_html(self.a/"report.html",r,[self.a,self.b])
+    def test_arabic_summary(self):
+        r=compare_dirs(self.a,self.b)
+        self.assertIn(AR_STATUS["EMPTY"],localized_summary(r,"ar"))
+        self.assertEqual(localized_summary(r,"en"),summary(r))
     def test_known_sha256(self):
         self.put(self.a,"test",b"abc")
         self.assertEqual(scan(self.a)["files"]["test"]["sha256"],"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
@@ -436,7 +491,8 @@ def main():
     v=sub.add_parser("verify",help="Compare a folder against a trusted manifest")
     v.add_argument("manifest");v.add_argument("backup");v.add_argument("--report");v.add_argument("--html")
     sub.add_parser("demo",help="Run a synthetic comparison without selecting personal files")
-    sub.add_parser("gui",help="Open the desktop folder comparison interface")
+    g=sub.add_parser("gui",help="Open the desktop folder comparison interface")
+    g.add_argument("--lang",choices=["en","ar"],default="en")
     sub.add_parser("self-test",help="Run offline tests using temporary synthetic files")
     args=parser.parse_args()
     try:
@@ -445,7 +501,7 @@ def main():
         if args.command=="demo":
             return demo()
         if args.command=="gui":
-            return gui()
+            return gui(args.lang)
         if args.command=="snapshot":
             data=scan(args.source)
             if data["issues"] or not data["files"]:

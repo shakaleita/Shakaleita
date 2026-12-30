@@ -1,0 +1,353 @@
+[
+  [
+    "nexacrm",
+    "NexaCRM",
+    "Node.js / Express",
+    "business",
+    "Contacts",
+    "Deals",
+    "Follow-up"
+  ],
+  [
+    "bizflow-erp",
+    "BizFlow ERP",
+    "Python / Flask",
+    "business",
+    "Purchase orders",
+    "Goods receipt",
+    "Stock ledger"
+  ],
+  [
+    "supportdesk-saas",
+    "SupportDesk",
+    "Node.js / Express",
+    "business",
+    "Ticket intake",
+    "Assignment",
+    "Resolution"
+  ],
+  [
+    "agenthub-api",
+    "AgentHub API",
+    "Python / FastAPI",
+    "automation",
+    "Rule definition",
+    "Execution",
+    "History"
+  ],
+  [
+    "laravel-inventory",
+    "Laravel Inventory",
+    "PHP / Laravel",
+    "business",
+    "SKU records",
+    "Stock movements",
+    "Reorder alerts"
+  ],
+  [
+    "recruitflow",
+    "RecruitFlow",
+    "Node.js / Express",
+    "business",
+    "Vacancies",
+    "Applicants",
+    "Hiring stages"
+  ],
+  [
+    "invoicepilot",
+    "InvoicePilot",
+    "Python / FastAPI",
+    "business",
+    "Customers",
+    "Invoices",
+    "Payment states"
+  ],
+  [
+    "teamtask",
+    "TeamTask",
+    "Node.js / Express",
+    "business",
+    "Tasks",
+    "Priorities",
+    "Completion"
+  ],
+  [
+    "helpbot-widget",
+    "HelpBot Widget",
+    "Python / Flask",
+    "automation",
+    "FAQ content",
+    "Search",
+    "Widget"
+  ],
+  [
+    "shopadmin",
+    "ShopAdmin",
+    "PHP / Laravel",
+    "business",
+    "Products",
+    "Orders",
+    "Fulfilment"
+  ],
+  [
+    "teamforge-saas",
+    "TeamForge",
+    "React / FastAPI",
+    "business",
+    "Workspaces",
+    "Task boards",
+    "Activity"
+  ],
+  [
+    "Mercato-E-Commerce-Platform",
+    "Mercato",
+    "React / FastAPI",
+    "business",
+    "Catalogue",
+    "Stock checks",
+    "Orders"
+  ],
+  [
+    "ClinicFlow-Medical-Booking-System",
+    "ClinicFlow",
+    "React / FastAPI",
+    "health",
+    "Availability",
+    "Booking",
+    "Rescheduling"
+  ],
+  [
+    "Pipeline-Sales-CRM",
+    "Pipeline CRM",
+    "React / FastAPI",
+    "business",
+    "Opportunities",
+    "Deal stages",
+    "Forecast"
+  ],
+  [
+    "KnowBase-Document-Search",
+    "KnowBase",
+    "React / FastAPI",
+    "automation",
+    "Documents",
+    "Search",
+    "Revisions"
+  ],
+  [
+    "CourseCraft-Learning",
+    "CourseCraft",
+    "React / FastAPI",
+    "education",
+    "Courses",
+    "Learners",
+    "Progress"
+  ],
+  [
+    "PulseChat-Real-Time-Messaging",
+    "PulseChat",
+    "React / FastAPI",
+    "automation",
+    "Rooms",
+    "WebSocket",
+    "Messages"
+  ],
+  [
+    "InsightLab-Business-Analytics",
+    "InsightLab",
+    "React / FastAPI",
+    "automation",
+    "CSV records",
+    "Filters",
+    "Reports"
+  ],
+  [
+    "UptimePilot-API-Monitoring",
+    "UptimePilot",
+    "React / FastAPI",
+    "automation",
+    "HTTP checks",
+    "History",
+    "Availability"
+  ],
+  [
+    "PageCraft-Headless-CMS",
+    "PageCraft",
+    "React / FastAPI",
+    "automation",
+    "Content",
+    "Versions",
+    "Publishing"
+  ],
+  [
+    "Beautyfort-API",
+    "BeautyFort review",
+    "Offline SOAP lab",
+    "legacy",
+    "Mock XML",
+    "Validation",
+    "Stock preview"
+  ],
+  [
+    "College-management-system",
+    "College Management",
+    "C# / .NET 10",
+    "education",
+    "Courses",
+    "Enrolment",
+    "Capacity"
+  ],
+  [
+    "Clinic-management-system",
+    "Clinic Management",
+    "C# / .NET 10",
+    "health",
+    "Practitioner",
+    "Time slot",
+    "Conflict check"
+  ],
+  [
+    "Dental-clinic-management",
+    "Dental Clinic",
+    "C# / .NET 10",
+    "health",
+    "Treatment items",
+    "Quantities",
+    "Estimate"
+  ],
+  [
+    "Doctor-patient-portal",
+    "Doctor–Patient Portal",
+    "C# / .NET 10",
+    "health",
+    "Access grant",
+    "Expiry",
+    "Revocation"
+  ],
+  [
+    "Hospital-management-system",
+    "Hospital Management",
+    "C# / .NET 10",
+    "health",
+    "Beds",
+    "Stay allocation",
+    "Availability"
+  ],
+  [
+    "Medical-management-system",
+    "Medical Management",
+    "C# / .NET 10",
+    "health",
+    "Receipts",
+    "Stock issues",
+    "Balance"
+  ],
+  [
+    "Healthcare-management-platform",
+    "Healthcare Management",
+    "C# / .NET 10",
+    "health",
+    "Care tasks",
+    "Assignment",
+    "Completion"
+  ],
+  [
+    "Pharmacy-point-of-sale",
+    "Pharmacy POS",
+    "C# / .NET 10",
+    "health",
+    "Products",
+    "Stock check",
+    "Sale total"
+  ],
+  [
+    "Customer-relationship-management",
+    "CRM System",
+    "C# / .NET 10",
+    "business",
+    "Deals",
+    "Stage rules",
+    "Forecast"
+  ],
+  [
+    "Fingerprint-attendance",
+    "Attendance Events",
+    "C# / .NET 10",
+    "education",
+    "Event record",
+    "Deduplication",
+    "Presence"
+  ],
+  [
+    "Hotel-management-system",
+    "Hotel Management",
+    "C# / .NET 10",
+    "business",
+    "Rooms",
+    "Reservations",
+    "Stay pricing"
+  ],
+  [
+    "Inventory-management",
+    "Inventory Management",
+    "C# / .NET 10",
+    "business",
+    "Stock receipt",
+    "Transfer",
+    "Balance"
+  ],
+  [
+    "Library-management-system",
+    "Library Management",
+    "C# / .NET 10",
+    "education",
+    "Book copy",
+    "Loan",
+    "Return"
+  ],
+  [
+    "School-administration",
+    "School Administration",
+    "C# / .NET 10",
+    "education",
+    "Attendance",
+    "Corrections",
+    "History"
+  ],
+  [
+    "Online-teaching-system",
+    "Online Teaching",
+    "C# / .NET 10",
+    "education",
+    "Lessons",
+    "Prerequisites",
+    "Progress"
+  ],
+  [
+    "Property-management-system",
+    "Property Management",
+    "C# / .NET 10",
+    "business",
+    "Property",
+    "Exclusive hold",
+    "Sale state"
+  ],
+  [
+    "Retail-point-of-sale",
+    "Retail POS",
+    "C# / .NET 10",
+    "business",
+    "Stock",
+    "Checkout",
+    "Receipt"
+  ],
+  [
+    "Sales-management-system",
+    "Sales Management",
+    "C# / .NET 10",
+    "business",
+    "Order",
+    "Partial payment",
+    "Outstanding"
+  ]
+]

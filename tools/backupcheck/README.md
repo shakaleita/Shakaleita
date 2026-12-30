@@ -1,5 +1,9 @@
 # DS9 BackupCheck — Free Backup Verification & SHA-256 File Integrity Checker
 
+
+![Utility workflow diagram](portfolio-cover.svg)
+
+
 [العربية](README.ar.md) · English edition
 
 **Your backup deserves proof.** Copying your files is not the same as verifying them.

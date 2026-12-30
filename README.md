@@ -1,3 +1,5 @@
+[**العربية — Arabic edition**](README.ar.md) · **English edition**
+
 <!-- Digital Solution9 | GitHub profile -->
 <div align="center">
 

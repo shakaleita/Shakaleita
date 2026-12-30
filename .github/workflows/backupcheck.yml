@@ -1,0 +1,29 @@
+name: BackupCheck verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/backupcheck/**'
+      - '.github/workflows/backupcheck.yml'
+  pull_request:
+    paths:
+      - 'tools/backupcheck/**'
+      - '.github/workflows/backupcheck.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile tools/backupcheck/backupcheck.py
+      - run: python tools/backupcheck/backupcheck.py self-test

@@ -1,0 +1,46 @@
+name: DS9 Free Tools packages
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/backupcheck/**'
+      - 'tools/dataclean/**'
+      - '.github/workflows/free-tools-packages.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/backupcheck/backupcheck.py self-test
+      - run: python tools/dataclean/dataclean.py self-test
+      - name: Create verified source archives
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib, zipfile
+          out = Path("dist")
+          out.mkdir()
+          for name, product in [("backupcheck","BackupCheck"),("dataclean","DataClean")]:
+              source = Path("tools") / name
+              target = out / f"DS9-{product}-source.zip"
+              files = [f"{name}.py","README.md","README.ar.md","LICENSE","Start-English.cmd","Start-Arabic.cmd"]
+              with zipfile.ZipFile(target,"w",zipfile.ZIP_DEFLATED) as z:
+                  for filename in files:
+                      z.write(source / filename, f"DS9-{product}/{filename}")
+              with zipfile.ZipFile(target) as z:
+                  assert z.testzip() is None
+                  assert set(z.namelist()) == {f"DS9-{product}/{filename}" for filename in files}
+              (out / (target.name + ".sha256")).write_text(hashlib.sha256(target.read_bytes()).hexdigest() + "  " + target.name + "\n",encoding="ascii")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DS9-Free-Tools-source-packages
+          path: dist/
+          if-no-files-found: error

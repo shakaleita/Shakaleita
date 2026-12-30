@@ -6,6 +6,10 @@
 
 DataClean audits CSV exports from accounting, e-commerce, CRM and business systems. Find inconsistent records, blank cells, duplicate records and formula-like values before migration or analysis. No account, subscription, API or cloud upload. The tool never edits the original CSV.
 
+## Desktop app — separate English and Arabic modes
+
+Use `python dataclean.py gui --lang en` or `python dataclean.py gui --lang ar`. Select a file and delimiter, try the fictional demo, then export a private HTML or JSON report. Windows source launchers `Start-English.cmd` and `Start-Arabic.cmd` require Python with Tkinter. System dialogs and technical diagnostics may remain in English; visual desktop acceptance is pending.
+
 ## Quick start
 
 Install Python 3.10+ and download `dataclean.py`. From its folder:

@@ -25,7 +25,7 @@
 <img src="assets/DS9-c.png" width="120" alt="DS9 logo"/></td>
 <td width="79%" valign="middle">
 <h3>Don't just read the code. Make it prove itself.</h3>
-<p>Digital Solution 9 brings together 39 public code projects across business operations, healthcare workflows, commerce, automation and education. The focus is not just what a screen looks like, but what happens when a real workflow meets an invalid request.</p>
+<p>Digital Solution 9 brings together 39 public code repositories and a free backup-verification utility across business operations, healthcare workflows, commerce, automation and education. The focus is not just what a screen looks like, but what happens when a real workflow meets an invalid request.</p>
 <p>Explore the implementations, follow a reproducible example and inspect the engineering evidence. If something helps you build or learn, star the project, download its source or share a reproducible improvement.</p>
 </td>
 </tr>
@@ -33,13 +33,30 @@
 
 <table>
 <tr>
-<td width="33%" align="center"><strong>39</strong><br/><sub>PUBLIC CODE PROJECTS</sub></td>
+<td width="33%" align="center"><strong>39 + 1</strong><br/><sub>PUBLIC PROJECT REPOS + FREE TOOL</sub></td>
 <td width="34%" align="center"><strong>6</strong><br/><sub>FEATURED SYSTEMS</sub></td>
 <td width="33%" align="center"><strong>3</strong><br/><sub>DOCUMENTED ENGINEERING CASES</sub></td>
 </tr>
 </table>
 
 <sub>Portfolio scope: local demos, MVPs and engineering reviews. No production-deployment, independently audited security or customer-usage claims are implied by these examples.</sub>
+
+## Free software for everyone — DS9 BackupCheck
+
+**Your backup deserves proof.**
+
+A free, local backup verification and SHA-256 file integrity checker for Windows, macOS and Linux. Compare an original folder with a USB drive, external disk or restored folder; discover missing, modified and extra files before relying on a copy. Create trusted checksum manifests and export JSON verification reports.
+
+- Desktop folder comparison and command-line workflows.
+- No account, subscription, cloud uploads, API keys or third-party Python packages.
+- Read-only verification of source files; explicit incomplete-scan reporting.
+- MIT-licensed new utility; not a full backup service or certified disaster-recovery system.
+
+[**Download BackupCheck (.py)**](https://raw.githubusercontent.com/shakaleita/Shakaleita/main/tools/backupcheck/backupcheck.py) · [Documentation and source](tools/backupcheck) · [Automated checks](https://github.com/shakaleita/Shakaleita/actions/workflows/backupcheck.yml)
+
+Install Python 3.10+ and run `python backupcheck.py gui`. The CLI also supports `compare`, `snapshot`, `verify` and `self-test`.
+
+If this helps protect your files, share the project with someone who needs to verify their backups.
 
 ## Start with something that should never go wrong
 

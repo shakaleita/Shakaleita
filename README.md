@@ -12,7 +12,7 @@
 <a href="#featured-projects"><strong>Featured work</strong></a> &nbsp;·&nbsp;
 <a href="#portfolio-insights"><strong>Portfolio insights</strong></a> &nbsp;·&nbsp;
 <a href="#engineering-workflows"><strong>Engineering workflows</strong></a> &nbsp;·&nbsp;
-<a href="#project-directory"><strong>All projects</strong></a> &nbsp;·&nbsp;
+<a href="#project-directory"><strong>All projects</strong></a> &nbsp;·&nbsp; <a href="#net-engineering-lab"><strong>.NET lab</strong></a> &nbsp;·&nbsp;
 <a href="#engineering-notes"><strong>Engineering notes</strong></a>
 
 </div>
@@ -33,7 +33,7 @@
 
 <table>
 <tr>
-<td width="33%" align="center"><strong>21</strong><br/><sub>PUBLIC CODE PROJECTS</sub></td>
+<td width="33%" align="center"><strong>31</strong><br/><sub>PUBLIC CODE PROJECTS</sub></td>
 <td width="34%" align="center"><strong>6</strong><br/><sub>FEATURED SYSTEMS</sub></td>
 <td width="33%" align="center"><strong>3</strong><br/><sub>DOCUMENTED ENGINEERING CASES</sub></td>
 </tr>
@@ -92,7 +92,7 @@ A selection of six working demonstrations spanning collaboration, commerce, sche
 
 ## Portfolio insights
 
-A visual overview of the **21 public code repositories** by project area and primary technology stack. These figures describe the portfolio, not traffic, customer usage or business performance.
+A visual overview of the **21 original public code repositories** by project area and primary technology stack. These figures describe the portfolio, not traffic, customer usage or business performance.
 
 <div align="center">
 <img src="assets/motion-project-areas-donut.svg" width="100%" alt="Animated doughnut chart of public projects by area: 12 business systems, 6 content and communication, 2 monitoring and automation, 1 legacy review." />
@@ -102,7 +102,7 @@ A visual overview of the **21 public code repositories** by project area and pri
 <img src="assets/motion-technology-stacks.svg" width="100%" alt="Animated bar chart of primary technology stacks: 10 React and FastAPI, 4 Node and Express, 4 Python-first tools, 2 Laravel, 1 legacy integration." />
 </div>
 
-<sub>Each public project is counted once per chart. Classification is based on the linked repository descriptions. Animated vector graphics use SVG motion rather than embedded JavaScript or a GIF.</sub>
+<sub>Each of the 21 original public projects is counted once per chart; the 10 newer .NET engineering examples are listed separately. Classification is based on the linked repository descriptions. Animated vector graphics use SVG motion rather than embedded JavaScript or a GIF.</sub>
 
 ## Engineering workflows
 
@@ -128,7 +128,7 @@ Three documented systems expressed as animated process diagrams. The movement fo
 
 ## Project directory
 
-<sub>The remaining 15 public code repositories are grouped here. Together with the six featured projects, the portfolio covers all 21 public projects.</sub>
+<sub>The remaining 15 public code repositories are grouped here. Together with the six featured projects, this section covers the original 21 public projects. The ten .NET examples appear in the engineering lab below.</sub>
 
 ### 01 — Business systems & operations
 
@@ -258,6 +258,25 @@ Products built around better access to information and smoother digital experien
 
 <sub><strong>About BeautyFort:</strong> historical integration material includes credited third-party work. The legacy stock integration is disabled pending a security rewrite; this repository is shown as an engineering review, not as an original finished product.</sub>
 
+## .NET engineering lab
+
+Ten independent C# / .NET domain-core modernization examples, each with executable regression checks and a GitHub Actions workflow. These are bounded early-stage demonstrations, not the full legacy applications or production services. Build verification remains pending. Archived code is separate pending provenance and security review.
+
+| Project | Engineering focus |
+| :-- | :-- |
+| [College management](https://github.com/shakaleita/College-management-system) | Capacity-safe enrolment |
+| [Clinic management](https://github.com/shakaleita/Clinic-management-system) | Appointment conflict prevention |
+| [Dental clinic](https://github.com/shakaleita/Dental-clinic-management) | Decimal-safe estimates |
+| [Doctor–patient portal](https://github.com/shakaleita/Doctor-patient-portal) | Revocable access grants |
+| [Hospital management](https://github.com/shakaleita/Hospital-management-system) | Exclusive bed allocation |
+| [Medical management](https://github.com/shakaleita/Medical-management-system) | Idempotent stock movements |
+| [Healthcare platform](https://github.com/shakaleita/Healthcare-management-platform) | Controlled task states |
+| [Pharmacy POS](https://github.com/shakaleita/Pharmacy-point-of-sale) | Stock-aware checkout |
+| [CRM](https://github.com/shakaleita/Customer-relationship-management) | Deal stages and forecasting |
+| [Fingerprint attendance](https://github.com/shakaleita/Fingerprint-attendance) | Event deduplication; no biometric capture |
+
+[Explore the DS9 .NET portfolio](https://digitalsolution9.com/portfolio/dotnet-engineering/)
+
 ## Engineering notes
 
 Beyond the interface, several projects include a reviewer walkthrough, a documented HTTP interface and notes on trade-offs. These links lead to **real files in the public repositories**.
@@ -309,7 +328,7 @@ The application includes persisted business records and read-only aggregate insi
 
 <table>
 <tr><td><strong>Interfaces</strong></td><td>React · Vite · JavaScript · HTML · CSS</td></tr>
-<tr><td><strong>Services &amp; APIs</strong></td><td>Python · FastAPI · Flask · Node.js · Express · PHP · Laravel</td></tr>
+<tr><td><strong>Services &amp; APIs</strong></td><td>Python · FastAPI · Flask · Node.js · Express · PHP · Laravel · C# · .NET</td></tr>
 <tr><td><strong>Persistence</strong></td><td>SQLite · MySQL · validation and transaction handling</td></tr>
 <tr><td><strong>Quality &amp; tooling</strong></td><td>pytest · integration testing · Docker · GitHub Actions</td></tr>
 </table>

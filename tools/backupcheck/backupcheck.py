@@ -1,0 +1,396 @@
+#!/usr/bin/env python3
+"""DS9 BackupCheck 1.0 — local, read-only SHA-256 backup verification."""
+import argparse
+import datetime as dt
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import stat
+import sys
+import tempfile
+import unittest
+
+VERSION = "1.0.0"
+LIMIT = 200_000
+MAX_MANIFEST = 100 * 1024 * 1024
+CHUNK = 1024 * 1024
+
+def utc():
+    return dt.datetime.now(dt.timezone.utc).isoformat()
+
+def is_link(s):
+    return stat.S_ISLNK(s.st_mode) or bool(getattr(s, "st_file_attributes", 0) & 0x400)
+
+def root_dir(value):
+    p = Path(value).absolute()
+    s = p.lstat()
+    if is_link(s) or not stat.S_ISDIR(s.st_mode):
+        raise ValueError("Choose a real directory, not a symlink or junction.")
+    return p.resolve(strict=True)
+
+def fingerprint(s):
+    return (s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns)
+
+def hash_file(path):
+    before = path.lstat()
+    if is_link(before) or not stat.S_ISREG(before.st_mode):
+        raise ValueError("Not a regular file, or link/reparse point")
+    flags = os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+    fd = os.open(path, flags)
+    with os.fdopen(fd, "rb") as stream:
+        opened = os.fstat(stream.fileno())
+        if not stat.S_ISREG(opened.st_mode) or fingerprint(before) != fingerprint(opened):
+            raise ValueError("File changed before read")
+        digest = hashlib.sha256()
+        n = 0
+        while True:
+            data = stream.read(CHUNK)
+            if not data:
+                break
+            digest.update(data)
+            n += len(data)
+        after = os.fstat(stream.fileno())
+    current = path.lstat()
+    if is_link(current) or fingerprint(before) != fingerprint(after) or fingerprint(after) != fingerprint(current) or n != before.st_size:
+        raise ValueError("File changed while hashing")
+    return {"size": n, "sha256": digest.hexdigest()}
+
+def scan(directory):
+    root = root_dir(directory)
+    files, issues = {}, []
+    directories = [root]
+    seen = 0
+    while directories:
+        folder = directories.pop()
+        try:
+            s = folder.lstat()
+            if is_link(s) or not stat.S_ISDIR(s.st_mode):
+                raise ValueError("Directory changed or is a link")
+            with os.scandir(folder) as iterator:
+                for entry in iterator:
+                    seen += 1
+                    if seen > LIMIT:
+                        raise RuntimeError("Scan entry limit exceeded; split into smaller folders")
+                    p = Path(entry.path)
+                    rel = p.relative_to(root).as_posix()
+                    try:
+                        info = p.lstat()
+                        if is_link(info):
+                            issues.append({"path": rel, "reason": "Link or junction not followed"})
+                        elif stat.S_ISDIR(info.st_mode):
+                            directories.append(p)
+                        elif stat.S_ISREG(info.st_mode):
+                            files[rel] = hash_file(p)
+                        else:
+                            issues.append({"path": rel, "reason": "Special file not read"})
+                    except (OSError, ValueError) as exc:
+                        issues.append({"path": rel, "reason": str(exc)})
+        except (OSError, ValueError) as exc:
+            issues.append({"path": folder.relative_to(root).as_posix(), "reason": str(exc)})
+    return {"schema": "ds9-backupcheck/v1", "created": utc(),
+            "algorithm": "sha256", "files": files, "issues": issues}
+
+def safe_path_name(value):
+    if not isinstance(value, str) or not value or len(value) > 32768 or "\x00" in value:
+        return False
+    parts = value.split("/")
+    return not any(p in ("", ".", "..") for p in parts) and not PurePosixPath(value).is_absolute()
+
+def validate(manifest):
+    if not isinstance(manifest, dict) or manifest.get("schema") != "ds9-backupcheck/v1" or manifest.get("algorithm") != "sha256":
+        raise ValueError("Unrecognised manifest format")
+    files = manifest.get("files")
+    issues = manifest.get("issues")
+    if not isinstance(files, dict) or len(files) > LIMIT or not isinstance(issues, list) or len(issues) > LIMIT:
+        raise ValueError("Invalid manifest file or issue list")
+    for name, item in files.items():
+        if not safe_path_name(name) or not isinstance(item, dict):
+            raise ValueError("Invalid manifest entry")
+        size, digest = item.get("size"), item.get("sha256")
+        if type(size) is not int or size < 0 or not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
+            raise ValueError("Invalid size or SHA-256 checksum")
+    for issue in issues:
+        if not isinstance(issue, dict) or not isinstance(issue.get("path"), str) or not isinstance(issue.get("reason"), str):
+            raise ValueError("Invalid issue record")
+    return manifest
+
+def no_duplicates(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError("Duplicate JSON key")
+        obj[key] = value
+    return obj
+
+def load_manifest(path):
+    p = Path(path)
+    info = p.lstat()
+    if is_link(info) or not stat.S_ISREG(info.st_mode) or info.st_size > MAX_MANIFEST:
+        raise ValueError("Manifest must be a regular file smaller than 100 MiB")
+    with p.open("rb") as file:
+        raw = file.read(MAX_MANIFEST + 1)
+    if len(raw) > MAX_MANIFEST:
+        raise ValueError("Manifest size limit exceeded")
+    return validate(json.loads(raw, object_pairs_hook=no_duplicates))
+
+def compare(expected, actual):
+    expected, actual = validate(expected), validate(actual)
+    a, b = expected["files"], actual["files"]
+    shared = a.keys() & b.keys()
+    changed = sorted(k for k in shared if a[k] != b[k])
+    missing, extra = sorted(a.keys() - b.keys()), sorted(b.keys() - a.keys())
+    matched = len(shared) - len(changed)
+    incomplete = bool(expected["issues"] or actual["issues"])
+    status = "INCOMPLETE" if incomplete else "DIFFERENT" if changed or missing or extra else "MATCH"
+    if not a and not b and status == "MATCH":
+        status = "EMPTY"
+    return {"schema": "ds9-backupcheck-report/v1", "created": utc(), "status": status,
+            "expected_files": len(a), "actual_files": len(b), "matched": matched,
+            "expected_bytes": sum(x["size"] for x in a.values()),
+            "actual_bytes": sum(x["size"] for x in b.values()),
+            "changed": changed, "missing": missing, "extra": extra,
+            "reference_issues": expected["issues"], "backup_issues": actual["issues"]}
+
+def separate(a, b):
+    if a == b or a in b.parents or b in a.parents:
+        raise ValueError("Choose separate, non-overlapping source and backup directories.")
+
+def compare_dirs(source, backup):
+    a, b = root_dir(source), root_dir(backup)
+    separate(a, b)
+    return compare(scan(a), scan(b))
+
+def save_new(path, data, protected=()):
+    target = Path(path).absolute()
+    parent = target.parent.resolve(strict=True)
+    target = parent / target.name
+    for root in protected:
+        root = root_dir(root)
+        if target == root or root in target.parents:
+            raise ValueError("Save reports and manifests outside the scanned folders.")
+    encoded = (json.dumps(data, ensure_ascii=True, indent=2, sort_keys=True) + "\n").encode("utf-8")
+    if len(encoded) > MAX_MANIFEST:
+        raise ValueError("Report or manifest exceeds 100 MiB limit")
+    # O_EXCL prevents overwriting an existing file or following a destination symlink.
+    fd = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0), 0o600)
+    with os.fdopen(fd, "wb") as file:
+        file.write(encoded)
+        file.flush()
+        os.fsync(file.fileno())
+
+def summary(report, maximum=30):
+    lines = [f"DS9 BackupCheck | {report['status']}",
+             f"Matching files: {report['matched']:,} / {report['expected_files']:,} expected",
+             f"Missing: {len(report['missing']):,} | Changed: {len(report['changed']):,} | Extra: {len(report['extra']):,}",
+             f"Scan issues: {len(report['reference_issues']) + len(report['backup_issues']):,}",
+             "Only selected regular file contents and relative paths are compared."]
+    for label, key in (("MISSING","missing"),("CHANGED","changed"),("EXTRA","extra")):
+        for name in report[key][:maximum]:
+            lines.append(f"{label}: {name!r}")
+        if len(report[key]) > maximum:
+            lines.append(f"... {len(report[key])-maximum:,} more; export the JSON report.")
+    for key in ("reference_issues", "backup_issues"):
+        for issue in report[key][:maximum]:
+            lines.append(f"UNVERIFIED: {issue['path']!r}: {issue['reason']!r}")
+    return "\n".join(lines)
+
+def exit_code(report):
+    return {"MATCH": 0, "DIFFERENT": 1, "INCOMPLETE": 2, "EMPTY": 2}[report["status"]]
+
+def gui():
+    import tkinter as tk
+    from tkinter import filedialog, messagebox, ttk
+    import threading
+    root = tk.Tk()
+    root.title("DS9 BackupCheck | Verify your backup")
+    root.geometry("850x660")
+    root.minsize(580, 500)
+    outer = ttk.Frame(root, padding=22)
+    outer.pack(fill="both", expand=True)
+    ttk.Label(outer, text="Your backup deserves proof.", font=("TkDefaultFont", 22, "bold")).pack(anchor="w")
+    ttk.Label(outer, text="Compare an original folder and its backup with SHA-256. No files are uploaded, copied or deleted.", wraplength=760).pack(anchor="w", pady=(4,18))
+    source, backup = tk.StringVar(), tk.StringVar()
+    controls = []
+    for label, var in (("Original / trusted reference", source), ("Backup / restored folder", backup)):
+        ttk.Label(outer, text=label).pack(anchor="w")
+        row = ttk.Frame(outer)
+        row.pack(fill="x", pady=(3,10))
+        entry = ttk.Entry(row, textvariable=var)
+        entry.pack(side="left", fill="x", expand=True)
+        def browse(v=var):
+            chosen = filedialog.askdirectory(parent=root, mustexist=True)
+            if chosen: v.set(chosen)
+        btn = ttk.Button(row, text="Browse", command=browse)
+        btn.pack(side="left", padx=(8,0))
+        controls.extend([entry,btn])
+    status = tk.StringVar(value="Choose two separate folders to begin.")
+    result = {"report": None, "roots": None}
+    ttk.Label(outer, textvariable=status, wraplength=760).pack(anchor="w", pady=(6,8))
+    text = tk.Text(outer, wrap="word", height=15, state="disabled", font=("TkFixedFont", 10))
+    text.pack(fill="both", expand=True)
+    buttons = ttk.Frame(outer)
+    buttons.pack(fill="x", pady=(10,0))
+    def display(value):
+        text.configure(state="normal")
+        text.delete("1.0", "end")
+        text.insert("1.0", value)
+        text.configure(state="disabled")
+    def finish(report, error, roots):
+        for widget in controls: widget.configure(state="normal")
+        run.configure(state="normal")
+        if error:
+            status.set("Verification could not complete.")
+            display(str(error))
+        else:
+            result.update(report=report, roots=roots)
+            status.set("Verification result: " + report["status"])
+            display(summary(report))
+            export.configure(state="normal")
+    def start():
+        roots = (source.get().strip(), backup.get().strip())
+        if not all(roots):
+            messagebox.showwarning("Choose folders", "Select both folders.", parent=root)
+            return
+        result.update(report=None, roots=None)
+        export.configure(state="disabled")
+        run.configure(state="disabled")
+        for widget in controls: widget.configure(state="disabled")
+        status.set("Reading selected files locally. Large backups may take time.")
+        display("Verification in progress...")
+        def work():
+            try:
+                report = compare_dirs(*roots)
+                root.after(0, finish, report, None, roots)
+            except Exception as exc:
+                root.after(0, finish, None, str(exc), roots)
+        threading.Thread(target=work, daemon=True).start()
+    def export_report():
+        path = filedialog.asksaveasfilename(parent=root, defaultextension=".json", filetypes=[("JSON report", "*.json")])
+        if path:
+            try:
+                save_new(path, result["report"], result["roots"])
+                messagebox.showinfo("Saved", "Report saved. It may contain private filenames.", parent=root)
+            except (OSError, ValueError) as exc:
+                messagebox.showerror("Not saved", str(exc), parent=root)
+    run = ttk.Button(buttons, text="Verify backup", command=start)
+    run.pack(side="left")
+    export = ttk.Button(buttons, text="Export report", command=export_report, state="disabled")
+    export.pack(side="left", padx=10)
+    ttk.Label(outer, text="A match is not a complete restore test. Keep the trusted original and test recovery separately.", wraplength=760).pack(anchor="w", pady=(10,0))
+    root.mainloop()
+    return 0
+
+class Checks(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.a, self.b = self.root / "a", self.root / "b"
+        self.a.mkdir()
+        self.b.mkdir()
+    def tearDown(self):
+        self.tmp.cleanup()
+    def put(self, folder, name, value):
+        p = folder / name
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(value)
+    def test_match(self):
+        for p in (self.a,self.b): self.put(p,"x/hello.txt",b"hello")
+        self.assertEqual(compare_dirs(self.a,self.b)["status"],"MATCH")
+    def test_same_size_changed(self):
+        self.put(self.a,"x",b"abc"); self.put(self.b,"x",b"abd")
+        self.assertEqual(compare_dirs(self.a,self.b)["changed"],["x"])
+    def test_missing_extra(self):
+        self.put(self.a,"missing",b"x"); self.put(self.b,"extra",b"y")
+        r=compare_dirs(self.a,self.b)
+        self.assertEqual((r["missing"],r["extra"],exit_code(r)),(["missing"],["extra"],1))
+    def test_empty(self):
+        self.assertEqual(exit_code(compare_dirs(self.a,self.b)),2)
+    def test_zero_byte(self):
+        for p in (self.a,self.b): self.put(p,"empty",b"")
+        self.assertEqual(compare_dirs(self.a,self.b)["status"],"MATCH")
+    def test_overlap(self):
+        with self.assertRaises(ValueError): compare_dirs(self.a,self.a)
+        with self.assertRaises(ValueError): compare_dirs(self.root,self.a)
+    def test_manifest_roundtrip(self):
+        for p in (self.a,self.b): self.put(p,"data",b"abc")
+        target=self.root/"manifest.json"
+        save_new(target,scan(self.a),[self.a])
+        self.assertEqual(compare(load_manifest(target),scan(self.b))["status"],"MATCH")
+    def test_no_overwrite(self):
+        path=self.root/"report.json"; path.write_text("keep")
+        with self.assertRaises(FileExistsError): save_new(path,{})
+        self.assertEqual(path.read_text(),"keep")
+    def test_no_output_in_source(self):
+        with self.assertRaises(ValueError): save_new(self.a/"report.json",{},[self.a])
+    def test_bad_manifest(self):
+        m=scan(self.a);m["files"]["../escape"]={"size":1,"sha256":"0"*64}
+        with self.assertRaises(ValueError): validate(m)
+    def test_duplicate_json(self):
+        p=self.root/"duplicate.json";p.write_text('{"schema":1,"schema":2}')
+        with self.assertRaises(ValueError): load_manifest(p)
+    def test_symlink(self):
+        self.put(self.a,"real",b"abc")
+        try: (self.a/"link").symlink_to(self.a/"real")
+        except (OSError,NotImplementedError): self.skipTest("Symlink creation unavailable")
+        r=compare_dirs(self.a,self.b)
+        self.assertEqual(r["status"],"INCOMPLETE")
+        self.assertEqual(r["reference_issues"][0]["path"],"link")
+    def test_unicode_name(self):
+        for p in (self.a,self.b): self.put(p,"photo-été.txt",b"test")
+        self.assertEqual(compare_dirs(self.a,self.b)["matched"],1)
+    def test_known_sha256(self):
+        self.put(self.a,"test",b"abc")
+        self.assertEqual(scan(self.a)["files"]["test"]["sha256"],"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
+    def test_incomplete_takes_precedence(self):
+        a,b=scan(self.a),scan(self.b)
+        a["issues"].append({"path":"unknown","reason":"not readable"})
+        self.assertEqual(compare(a,b)["status"],"INCOMPLETE")
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", action="version", version=VERSION)
+    sub=parser.add_subparsers(dest="command",required=True)
+    c=sub.add_parser("compare",help="Compare two separate folders")
+    c.add_argument("source"); c.add_argument("backup"); c.add_argument("--report")
+    s=sub.add_parser("snapshot",help="Record a trusted folder's SHA-256 manifest")
+    s.add_argument("source"); s.add_argument("manifest")
+    v=sub.add_parser("verify",help="Compare a folder against a trusted manifest")
+    v.add_argument("manifest");v.add_argument("backup");v.add_argument("--report")
+    sub.add_parser("gui",help="Open the desktop folder comparison interface")
+    sub.add_parser("self-test",help="Run offline tests using temporary synthetic files")
+    args=parser.parse_args()
+    try:
+        if args.command=="self-test":
+            return 0 if unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(Checks)).wasSuccessful() else 2
+        if args.command=="gui":
+            return gui()
+        if args.command=="snapshot":
+            data=scan(args.source)
+            if data["issues"] or not data["files"]:
+                print("Snapshot refused: empty or incomplete scan.",file=sys.stderr)
+                for issue in data["issues"][:30]: print(repr(issue),file=sys.stderr)
+                return 2
+            save_new(args.manifest,data,[args.source])
+            print(f"Manifest saved: {len(data['files']):,} files. Protect this trusted baseline.")
+            return 0
+        if args.command=="compare":
+            report=compare_dirs(args.source,args.backup)
+            protected=[args.source,args.backup]
+        else:
+            report=compare(load_manifest(args.manifest),scan(args.backup))
+            protected=[args.backup]
+        print(summary(report))
+        if args.report:
+            save_new(args.report,report,protected)
+        return exit_code(report)
+    except (OSError,ValueError,RuntimeError,ImportError) as exc:
+        print(f"Verification stopped: {exc}",file=sys.stderr)
+        return 2
+    except KeyboardInterrupt:
+        print("Cancelled; no source files modified.",file=sys.stderr)
+        return 2
+
+if __name__=="__main__":
+    sys.exit(main())

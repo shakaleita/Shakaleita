@@ -8,6 +8,10 @@ BackupCheck compares original files with a backup or restored folder, and identi
 
 [Download the standalone Python application](https://raw.githubusercontent.com/shakaleita/Shakaleita/main/tools/backupcheck/backupcheck.py) · [Digital Solution 9](https://digitalsolution9.com/)
 
+## Version 1.3 — stay in control
+
+Both desktop language modes now show scan progress by phase and file counts, with cancellation checked between files and during hashing. A cancelled scan does not generate a verification result. On Windows, use `Start-English.cmd` or `Start-Arabic.cmd` from the extracted source bundle (Python 3.10+ required). These are source launchers, not a signed installer.
+
 ## Version 1.2 — choose your language
 
 Launch the separate Arabic desktop presentation with `python backupcheck.py gui --lang ar`, or the English presentation with `python backupcheck.py gui --lang en`. Arabic labels and verification summaries are localized; technical diagnostics and exported HTML/JSON reports remain in English. Visual acceptance on each desktop platform is still pending.

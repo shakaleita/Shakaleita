@@ -45,6 +45,18 @@
 
 ## DS9 Free Tools — useful software, free for everyone
 
+### Try before you install
+
+**Your data. Your device. Your decision.**
+
+Before moving business data into a new CRM, accounting package or e-commerce system, check it for duplicate rows, inconsistent records and missing values. DataClean's standalone browser edition requires no installation or account.
+
+[**Get DataClean for your browser — English**](tools/dataclean/browser-en.html) · [**العربية**](tools/dataclean/browser-ar.html) · [**Test evidence**](https://github.com/shakaleita/Shakaleita/actions/workflows/dataclean-browser.yml)
+
+Download the HTML file from GitHub and open it locally. Try the fictional demo first. No file uploads or third-party service. The browser edition audits UTF-8 CSV up to 10 MiB / 50,000 data records; it does not repair data or evaluate formulas.
+
+
+
 **Private by design. Practical by purpose. Free to use.**
 
 | Utility | What it helps you do | Download and evidence |

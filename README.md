@@ -47,7 +47,7 @@
 
 A free, local backup verification and SHA-256 file integrity checker for Windows, macOS and Linux. Compare an original folder with a USB drive, external disk or restored folder; discover missing, modified and extra files before relying on a copy. Create trusted checksum manifests and export JSON verification reports.
 
-- Desktop folder comparison and command-line workflows.
+- Desktop folder comparison, command-line workflows, printable HTML reports and a synthetic demonstration.
 - No account, subscription, cloud uploads, API keys or third-party Python packages.
 - Read-only verification of source files; explicit incomplete-scan reporting.
 - MIT-licensed new utility; not a full backup service or certified disaster-recovery system.
@@ -57,6 +57,14 @@ A free, local backup verification and SHA-256 file integrity checker for Windows
 Install Python 3.10+ and run `python backupcheck.py gui`. The CLI also supports `compare`, `snapshot`, `verify` and `self-test`.
 
 If this helps protect your files, share the project with someone who needs to verify their backups.
+
+## Engineering for recoverability
+
+**A backup is useful only if you can verify it.** The 18 .NET local workspaces now export domain-specific recovery copies and independently replay their recorded operations. The 20 older active software projects include an offline SQLite recovery utility for structural integrity checks, foreign-key validation and verified backup copies. Both approaches refuse to overwrite an existing recovery destination.
+
+Try the free [SQLite Recovery Lab source](https://github.com/shakaleita/nexacrm/blob/main/tools/sqlite_recovery.py) on a synthetic database, or explore the standalone [BackupCheck](tools/backupcheck) for ordinary file backups.
+
+These tools do not replace application-level restore drills, encrypted storage or production disaster-recovery procedures. Follow each project's documented safety instructions.
 
 ## Start with something that should never go wrong
 

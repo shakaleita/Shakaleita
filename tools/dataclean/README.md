@@ -1,5 +1,9 @@
 # DS9 DataClean — Free CSV Data Quality Checker
 
+
+![Utility workflow diagram](portfolio-cover.svg)
+
+
 [العربية](README.ar.md) · [Source download](https://raw.githubusercontent.com/shakaleita/Shakaleita/main/tools/dataclean/dataclean.py) · [Automated tests](https://github.com/shakaleita/Shakaleita/actions/workflows/dataclean.yml)
 
 **Know what's wrong with your spreadsheet before importing it.**

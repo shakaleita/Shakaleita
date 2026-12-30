@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DS9 BackupCheck 1.0 — local, read-only SHA-256 backup verification."""
+"""DS9 BackupCheck 1.0.1 — local, read-only SHA-256 backup verification."""
 import argparse
 import datetime as dt
 import hashlib
@@ -12,7 +12,7 @@ import sys
 import tempfile
 import unittest
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 LIMIT = 200_000
 MAX_MANIFEST = 100 * 1024 * 1024
 CHUNK = 1024 * 1024
@@ -38,8 +38,8 @@ def hash_file(path):
     if is_link(before) or not stat.S_ISREG(before.st_mode):
         raise ValueError("Not a regular file, or link/reparse point")
     flags = os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
-    fd = os.open(path, flags)
-    with os.fdopen(fd, "rb") as stream:
+    stream = path.open("rb") if os.name == "nt" else os.fdopen(os.open(path, flags), "rb")
+    with stream:
         opened = os.fstat(stream.fileno())
         if not stat.S_ISREG(opened.st_mode) or fingerprint(before) != fingerprint(opened):
             raise ValueError("File changed before read")
@@ -203,6 +203,8 @@ def gui():
     import tkinter as tk
     from tkinter import filedialog, messagebox, ttk
     import threading
+    import queue
+    updates = queue.Queue()
     root = tk.Tk()
     root.title("DS9 BackupCheck | Verify your backup")
     root.geometry("850x660")
@@ -262,9 +264,9 @@ def gui():
         def work():
             try:
                 report = compare_dirs(*roots)
-                root.after(0, finish, report, None, roots)
+                updates.put((report,None,roots))
             except Exception as exc:
-                root.after(0, finish, None, str(exc), roots)
+                updates.put((None,str(exc),roots))
         threading.Thread(target=work, daemon=True).start()
     def export_report():
         path = filedialog.asksaveasfilename(parent=root, defaultextension=".json", filetypes=[("JSON report", "*.json")])
@@ -279,6 +281,13 @@ def gui():
     export = ttk.Button(buttons, text="Export report", command=export_report, state="disabled")
     export.pack(side="left", padx=10)
     ttk.Label(outer, text="A match is not a complete restore test. Keep the trusted original and test recovery separately.", wraplength=760).pack(anchor="w", pady=(10,0))
+    def poll():
+        try:
+            while True: finish(*updates.get_nowait())
+        except queue.Empty:
+            pass
+        root.after(100,poll)
+    root.after(100,poll)
     root.mainloop()
     return 0
 
@@ -338,8 +347,11 @@ class Checks(unittest.TestCase):
         self.assertEqual(r["status"],"INCOMPLETE")
         self.assertEqual(r["reference_issues"][0]["path"],"link")
     def test_unicode_name(self):
-        for p in (self.a,self.b): self.put(p,"photo-été.txt",b"test")
-        self.assertEqual(compare_dirs(self.a,self.b)["matched"],1)
+        name = "photo-\u00e9t\u00e9-\u0639\u0631\u0628\u064a.txt"
+        for p in (self.a,self.b): self.put(p,name,b"test")
+        report = compare_dirs(self.a,self.b)
+        self.assertEqual(report["status"],"MATCH",repr(report))
+        self.assertEqual(report["matched"],1,repr(report))
     def test_known_sha256(self):
         self.put(self.a,"test",b"abc")
         self.assertEqual(scan(self.a)["files"]["test"]["sha256"],"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")

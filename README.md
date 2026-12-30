@@ -260,6 +260,8 @@ Products built around better access to information and smoother digital experien
 
 ## .NET engineering lab
 
+**18 projects · 18 successful initial CI workflows · .NET 10**
+
 Eighteen independent C# / .NET 10 domain-core modernization examples across education, healthcare, hospitality, inventory, property and business operations. Each includes executable regression checks, engineering notes and a GitHub Actions workflow. All 18 initial domain-check workflows reported success. These are bounded in-memory demonstrations, not the full legacy applications or production services. Archived code is separate pending provenance and security review.
 
 | Project | Engineering focus |
@@ -274,7 +276,6 @@ Eighteen independent C# / .NET 10 domain-core modernization examples across educ
 | [Pharmacy POS](https://github.com/shakaleita/Pharmacy-point-of-sale) | Stock-aware checkout |
 | [CRM](https://github.com/shakaleita/Customer-relationship-management) | Deal stages and forecasting |
 | [Fingerprint attendance](https://github.com/shakaleita/Fingerprint-attendance) | Event deduplication; no biometric capture |
-
 | [Hotel management](https://github.com/shakaleita/Hotel-management-system) | Room booking conflicts and stay pricing |
 | [Inventory management](https://github.com/shakaleita/Inventory-management) | Atomic stock transfers and replay protection |
 | [Library management](https://github.com/shakaleita/Library-management-system) | Exclusive book loans and overdue tracking |

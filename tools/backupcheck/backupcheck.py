@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DS9 BackupCheck 1.1.0 — local, read-only SHA-256 backup verification."""
+"""DS9 BackupCheck 1.3.0 — local, read-only SHA-256 backup verification."""
 import argparse
 import datetime as dt
 import hashlib
@@ -11,9 +11,10 @@ import re
 import stat
 import sys
 import tempfile
+import time
 import unittest
 
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 LIMIT = 200_000
 MAX_MANIFEST = 100 * 1024 * 1024
 CHUNK = 1024 * 1024
@@ -34,7 +35,17 @@ def root_dir(value):
 def fingerprint(s):
     return (s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns)
 
-def hash_file(path):
+class ScanCancelled(RuntimeError):
+    """A cancelled scan never produces a verification report."""
+
+
+def check_cancel(cancel):
+    if cancel is not None and cancel():
+        raise ScanCancelled("Verification cancelled; no result produced.")
+
+
+def hash_file(path, cancel=None):
+    check_cancel(cancel)
     before = path.lstat()
     if is_link(before) or not stat.S_ISREG(before.st_mode):
         raise ValueError("Not a regular file, or link/reparse point")
@@ -51,6 +62,7 @@ def hash_file(path):
         digest = hashlib.sha256()
         n = 0
         while True:
+            check_cancel(cancel)
             data = stream.read(CHUNK)
             if not data:
                 break
@@ -62,12 +74,15 @@ def hash_file(path):
         raise ValueError("File changed while hashing")
     return {"size": n, "sha256": digest.hexdigest()}
 
-def scan(directory):
+def scan(directory, cancel=None, progress=None):
+    check_cancel(cancel)
     root = root_dir(directory)
     files, issues = {}, []
     directories = [root]
     seen = 0
+    last_update = 0.0
     while directories:
+        check_cancel(cancel)
         folder = directories.pop()
         try:
             s = folder.lstat()
@@ -75,7 +90,12 @@ def scan(directory):
                 raise ValueError("Directory changed or is a link")
             with os.scandir(folder) as iterator:
                 for entry in iterator:
+                    check_cancel(cancel)
                     seen += 1
+                    now = time.monotonic()
+                    if progress is not None and now - last_update >= 0.2:
+                        progress(seen, len(files))
+                        last_update = now
                     if seen > LIMIT:
                         raise RuntimeError("Scan entry limit exceeded; split into smaller folders")
                     p = Path(entry.path)
@@ -87,13 +107,16 @@ def scan(directory):
                         elif stat.S_ISDIR(info.st_mode):
                             directories.append(p)
                         elif stat.S_ISREG(info.st_mode):
-                            files[rel] = hash_file(p)
+                            files[rel] = hash_file(p, cancel)
                         else:
                             issues.append({"path": rel, "reason": "Special file not read"})
                     except (OSError, ValueError) as exc:
                         issues.append({"path": rel, "reason": str(exc)})
         except (OSError, ValueError) as exc:
             issues.append({"path": folder.relative_to(root).as_posix(), "reason": str(exc)})
+    check_cancel(cancel)
+    if progress is not None:
+        progress(seen, len(files))
     return {"schema": "ds9-backupcheck/v1", "created": utc(),
             "algorithm": "sha256", "files": files, "issues": issues}
 
@@ -162,10 +185,15 @@ def separate(a, b):
     if a == b or a in b.parents or b in a.parents:
         raise ValueError("Choose separate, non-overlapping source and backup directories.")
 
-def compare_dirs(source, backup):
+def compare_dirs(source, backup, cancel=None, progress=None):
     a, b = root_dir(source), root_dir(backup)
     separate(a, b)
-    return compare(scan(a), scan(b))
+    first = scan(a, cancel, (lambda n,f: progress(1,n,f)) if progress else None)
+    second = scan(b, cancel, (lambda n,f: progress(2,n,f)) if progress else None)
+    check_cancel(cancel)
+    result = compare(first, second)
+    check_cancel(cancel)
+    return result
 
 def save_new(path, data, protected=()):
     encoded = (json.dumps(data, ensure_ascii=True, indent=2, sort_keys=True) + "\n").encode("utf-8")
@@ -305,9 +333,10 @@ def gui(language="en"):
     import threading
     import queue
     updates = queue.Queue()
+    cancellation = threading.Event()
     root = tk.Tk()
     root.title(tr("DS9 BackupCheck | Verify your backup"))
-    root.geometry("850x660")
+    root.geometry("900x720")
     root.minsize(580, 500)
     outer = ttk.Frame(root, padding=22)
     outer.pack(fill="both", expand=True)
@@ -330,6 +359,8 @@ def gui(language="en"):
     status = tk.StringVar(value=tr("Choose two separate folders to begin."))
     result = {"report": None, "roots": None}
     ttk.Label(outer, textvariable=status, wraplength=760).pack(anchor=anchor, pady=(6,8))
+    meter = ttk.Progressbar(outer, mode="indeterminate")
+    meter.pack(fill="x", pady=(0,8))
     text = tk.Text(outer, wrap="word", height=15, state="disabled", font=("TkFixedFont", 10))
     text.pack(fill="both", expand=True)
     buttons = ttk.Frame(outer)
@@ -345,6 +376,12 @@ def gui(language="en"):
     def finish(report, error, roots):
         for widget in controls: widget.configure(state="normal")
         run.configure(state="normal")
+        cancel_button.configure(state="disabled")
+        meter.stop()
+        if cancellation.is_set():
+            status.set("أُلغي التحقق" if language == "ar" else "Verification cancelled")
+            display("لم تُنشأ نتيجة تحقق." if language == "ar" else "No verification result was produced.")
+            return
         if error:
             status.set(tr("Verification could not complete."))
             display(str(error))
@@ -358,7 +395,10 @@ def gui(language="en"):
         if not all(roots):
             messagebox.showwarning(tr("Choose folders"), tr("Select both folders."), parent=root)
             return
+        cancellation.clear()
         result.update(report=None, roots=None)
+        cancel_button.configure(state="normal")
+        meter.start(12)
         export.configure(state="disabled")
         run.configure(state="disabled")
         for widget in controls: widget.configure(state="disabled")
@@ -366,10 +406,11 @@ def gui(language="en"):
         display(tr("Verification in progress..."))
         def work():
             try:
-                report = compare_dirs(*roots)
-                updates.put((report,None,roots))
+                report = compare_dirs(*roots, cancel=cancellation.is_set,
+                                      progress=lambda phase,entries,files: updates.put(("progress",phase,entries,files)))
+                updates.put(("done",report,None,roots))
             except Exception as exc:
-                updates.put((None,str(exc),roots))
+                updates.put(("done",None,str(exc),roots))
         threading.Thread(target=work, daemon=True).start()
     def export_report():
         path = filedialog.asksaveasfilename(parent=root, defaultextension=".html", filetypes=[(tr("HTML report"), "*.html"), (tr("JSON report"), "*.json")])
@@ -383,14 +424,27 @@ def gui(language="en"):
     run.pack(side="left")
     export = ttk.Button(buttons, text=tr("Export report"), command=export_report, state="disabled")
     export.pack(side="left", padx=10)
+    def cancel_scan():
+        cancellation.set()
+        cancel_button.configure(state="disabled")
+        status.set("جارٍ إلغاء التحقق..." if language == "ar" else "Cancelling verification...")
+    cancel_button = ttk.Button(buttons, text="إلغاء" if language == "ar" else "Cancel scan", command=cancel_scan, state="disabled")
+    cancel_button.pack(side="left")
     ttk.Label(outer, text=tr("A match is not a complete restore test. Keep the trusted original and test recovery separately."), wraplength=760).pack(anchor=anchor, pady=(10,0))
     def poll():
         try:
-            while True: finish(*updates.get_nowait())
+            while True:
+                kind,*data = updates.get_nowait()
+                if kind == "done":
+                    finish(*data)
+                elif not cancellation.is_set():
+                    phase,entries,files = data
+                    status.set(f"المرحلة {phase}/2 — العناصر: {entries:,}، الملفات المفحوصة: {files:,}" if language == "ar" else f"Phase {phase}/2 — entries visited: {entries:,}; files hashed: {files:,}")
         except queue.Empty:
             pass
         root.after(100,poll)
     root.after(100,poll)
+    root.protocol("WM_DELETE_WINDOW", lambda: (cancellation.set(), root.destroy()))
     root.mainloop()
     return 0
 
@@ -472,6 +526,22 @@ class Checks(unittest.TestCase):
         r=compare_dirs(self.a,self.b)
         self.assertIn(AR_STATUS["EMPTY"],localized_summary(r,"ar"))
         self.assertEqual(localized_summary(r,"en"),summary(r))
+    def test_cancel_before_scan(self):
+        with self.assertRaises(ScanCancelled): compare_dirs(self.a,self.b,cancel=lambda: True)
+    def test_cancel_during_hash(self):
+        self.put(self.a,"large",b"x"*(CHUNK*2))
+        calls=[0]
+        def cancel():
+            calls[0]+=1
+            return calls[0]>=3
+        with self.assertRaises(ScanCancelled): hash_file(self.a/"large",cancel)
+    def test_scan_progress(self):
+        for p in (self.a,self.b): self.put(p,"x",b"hello")
+        updates=[]
+        r=compare_dirs(self.a,self.b,progress=lambda *x:updates.append(x))
+        self.assertEqual(r["status"],"MATCH")
+        self.assertIn((1,1,1),updates)
+        self.assertIn((2,1,1),updates)
     def test_known_sha256(self):
         self.put(self.a,"test",b"abc")
         self.assertEqual(scan(self.a)["files"]["test"]["sha256"],"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")

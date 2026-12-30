@@ -4,7 +4,7 @@
 
 **هندسة البرمجيات التي يمكن تجربتها وفحصها والتحقق من نتائجها.**
 
-[English edition](README.md) · [الموقع الرسمي](https://digitalsolution9.com/) · [معرض تطبيقات .NET](https://digitalsolution9.com/ar/%d8%a3%d9%84%d8%a3%d8%b9%d9%85%d8%a7%d9%84-%d8%a7%d9%84%d8%b3%d8%a7%d8%a8%d9%82%d8%a9/dotnet-engineering-ar/)
+[English edition](README.md) · [استكشف معرض البرمجيات الكامل](https://digitalsolution9.com/ar/%d8%a3%d9%84%d8%a3%d8%b9%d9%85%d8%a7%d9%84-%d8%a7%d9%84%d8%b3%d8%a7%d8%a8%d9%82%d8%a9/software-directory-ar/) · [الموقع الرسمي](https://digitalsolution9.com/) · [معرض تطبيقات .NET](https://digitalsolution9.com/ar/%d8%a3%d9%84%d8%a3%d8%b9%d9%85%d8%a7%d9%84-%d8%a7%d9%84%d8%b3%d8%a7%d8%a8%d9%82%d8%a9/dotnet-engineering-ar/)
 
 ## برمجيات مجانية للجميع
 

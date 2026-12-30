@@ -1,5 +1,7 @@
 # DS9 BackupCheck — Free Backup Verification & SHA-256 File Integrity Checker
 
+[العربية](README.ar.md) · English edition
+
 **Your backup deserves proof.** Copying your files is not the same as verifying them.
 
 BackupCheck compares original files with a backup or restored folder, and identifies missing, changed and extra files. It can also save a trusted SHA-256 manifest and compare future copies against it.

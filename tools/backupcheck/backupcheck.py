@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""DS9 BackupCheck 1.0.2 — local, read-only SHA-256 backup verification."""
+"""DS9 BackupCheck 1.1.0 — local, read-only SHA-256 backup verification."""
 import argparse
 import datetime as dt
 import hashlib
+import html
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -12,7 +13,7 @@ import sys
 import tempfile
 import unittest
 
-VERSION = "1.0.2"
+VERSION = "1.1.0"
 LIMIT = 200_000
 MAX_MANIFEST = 100 * 1024 * 1024
 CHUNK = 1024 * 1024
@@ -167,6 +168,10 @@ def compare_dirs(source, backup):
     return compare(scan(a), scan(b))
 
 def save_new(path, data, protected=()):
+    encoded = (json.dumps(data, ensure_ascii=True, indent=2, sort_keys=True) + "\n").encode("utf-8")
+    save_bytes(path, encoded, protected)
+
+def save_bytes(path, encoded, protected=()):
     target = Path(path).absolute()
     parent = target.parent.resolve(strict=True)
     target = parent / target.name
@@ -174,7 +179,6 @@ def save_new(path, data, protected=()):
         root = root_dir(root)
         if target == root or root in target.parents:
             raise ValueError("Save reports and manifests outside the scanned folders.")
-    encoded = (json.dumps(data, ensure_ascii=True, indent=2, sort_keys=True) + "\n").encode("utf-8")
     if len(encoded) > MAX_MANIFEST:
         raise ValueError("Report or manifest exceeds 100 MiB limit")
     # O_EXCL prevents overwriting an existing file or following a destination symlink.
@@ -183,6 +187,50 @@ def save_new(path, data, protected=()):
         file.write(encoded)
         file.flush()
         os.fsync(file.fileno())
+
+def html_report(report):
+    """Static, escaped, offline HTML report; never execute filename content."""
+    e = lambda value: html.escape(str(value), quote=True)
+    status = report["status"]
+    sections = []
+    for label, key in (("Missing files", "missing"), ("Changed files", "changed"), ("Additional files", "extra")):
+        rows = "".join("<li><code>" + e(repr(x)) + "</code></li>" for x in report[key][:10000])
+        remaining = len(report[key]) - min(len(report[key]), 10000)
+        sections.append(f"<section><h2>{label} ({len(report[key]):,})</h2>" +
+                        ("<ul>" + rows + "</ul>" if rows else "<p>None reported.</p>") +
+                        (f"<p>{remaining:,} more; use a full JSON report.</p>" if remaining else "") + "</section>")
+    for label,key in (("Reference scan issues","reference_issues"),("Backup scan issues","backup_issues")):
+        rows = "".join("<li><code>" + e(repr(x["path"])) + "</code> — " + e(repr(x["reason"])) + "</li>" for x in report[key][:10000])
+        sections.append(f"<section><h2>{label} ({len(report[key]):,})</h2>" +
+                        ("<ul>" + rows + "</ul>" if rows else "<p>None reported.</p>") +
+                        ("<p>Additional issues omitted; use JSON for the complete list.</p>" if len(report[key])>10000 else "")+"</section>")
+    return """<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>DS9 BackupCheck | Verification report</title>
+<style>body{margin:0;background:#f2f6fa;color:#15263a;font:16px/1.6 system-ui,sans-serif}header{background:#142a40;color:white;padding:30px max(24px,calc((100vw - 1000px)/2))}main{max-width:1000px;margin:auto;padding:24px}section{background:white;border:1px solid #cad8e6;border-radius:8px;padding:20px;margin:16px 0}h1,h2{line-height:1.2}code{overflow-wrap:anywhere;white-space:pre-wrap}li{margin:8px 0}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.metric{border:1px solid #cad8e6;padding:15px;border-radius:8px}.metric b{display:block;font-size:24px}@media print{body{background:white}header{color:#111;background:white}section{break-inside:avoid}}</style></head><body><header><small>DIGITAL SOLUTION 9 / BACKUP VERIFICATION</small><h1>""" + e(status) + """</h1></header><main><p>Report time: """ + e(report["created"]) + """</p><section><h2>Verification summary</h2><div class="metrics">""" + "".join(
+        f'<div class="metric"><b>{value:,}</b>{label}</div>' for label,value in
+        (("Expected files",report["expected_files"]),("Matching files",report["matched"]),("Missing",len(report["missing"])),("Changed",len(report["changed"])),("Additional",len(report["extra"])),("Scan issues",len(report["reference_issues"])+len(report["backup_issues"])))) + """</div><p>Only relative paths and regular file content are compared. A match does not establish application recoverability.</p></section>""" + "".join(sections) + """<p>Private report: may contain sensitive filenames. No external resources or scripts are included. SHA-256 checks are not an authenticated audit.</p></main></body></html>"""
+
+def save_html(path, report, protected=()):
+    save_bytes(path, html_report(report).encode("utf-8"), protected)
+
+def demo():
+    with tempfile.TemporaryDirectory(prefix="ds9-backupcheck-demo-") as name:
+        a,b=Path(name)/"reference",Path(name)/"backup"
+        a.mkdir();b.mkdir()
+        (a/"family-photo.txt").write_text("synthetic photo")
+        (b/"family-photo.txt").write_text("synthetic photo")
+        (a/"accounts.txt").write_text("original")
+        (b/"accounts.txt").write_text("modified")
+        (a/"important.txt").write_text("missing")
+        (b/"unexpected.txt").write_text("extra")
+        report=compare_dirs(a,b)
+        if report["status"]!="DIFFERENT" or report["matched"]!=1 or len(report["missing"])!=1 or len(report["changed"])!=1 or len(report["extra"])!=1:
+            raise RuntimeError("Demo result did not match expectations")
+        print(summary(report))
+        print("PASS: synthetic demonstration; no personal files opened.")
+        return 0
 
 def summary(report, maximum=30):
     lines = [f"DS9 BackupCheck | {report['status']}",
@@ -273,10 +321,10 @@ def gui():
                 updates.put((None,str(exc),roots))
         threading.Thread(target=work, daemon=True).start()
     def export_report():
-        path = filedialog.asksaveasfilename(parent=root, defaultextension=".json", filetypes=[("JSON report", "*.json")])
+        path = filedialog.asksaveasfilename(parent=root, defaultextension=".html", filetypes=[("HTML report", "*.html"), ("JSON report", "*.json")])
         if path:
             try:
-                save_new(path, result["report"], result["roots"])
+                (save_html if Path(path).suffix.lower()==".html" else save_new)(path, result["report"], result["roots"])
                 messagebox.showinfo("Saved", "Report saved. It may contain private filenames.", parent=root)
             except (OSError, ValueError) as exc:
                 messagebox.showerror("Not saved", str(exc), parent=root)
@@ -356,6 +404,19 @@ class Checks(unittest.TestCase):
         report = compare_dirs(self.a,self.b)
         self.assertEqual(report["status"],"MATCH",repr(report))
         self.assertEqual(report["matched"],1,repr(report))
+    def test_html_escapes(self):
+        r=compare_dirs(self.a,self.b)
+        r["missing"]=["<script>alert(1)</script>"]
+        rendered=html_report(r)
+        self.assertIn("&lt;script&gt;",rendered)
+        self.assertNotIn("<script>",rendered)
+        self.assertIn("Content-Security-Policy",rendered)
+    def test_html_no_overwrite(self):
+        r=compare_dirs(self.a,self.b)
+        target=self.root/"report.html"
+        save_html(target,r,[self.a,self.b])
+        with self.assertRaises(FileExistsError): save_html(target,r,[self.a,self.b])
+        with self.assertRaises(ValueError): save_html(self.a/"report.html",r,[self.a,self.b])
     def test_known_sha256(self):
         self.put(self.a,"test",b"abc")
         self.assertEqual(scan(self.a)["files"]["test"]["sha256"],"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
@@ -369,17 +430,20 @@ def main():
     parser.add_argument("--version", action="version", version=VERSION)
     sub=parser.add_subparsers(dest="command",required=True)
     c=sub.add_parser("compare",help="Compare two separate folders")
-    c.add_argument("source"); c.add_argument("backup"); c.add_argument("--report")
+    c.add_argument("source"); c.add_argument("backup"); c.add_argument("--report"); c.add_argument("--html")
     s=sub.add_parser("snapshot",help="Record a trusted folder's SHA-256 manifest")
     s.add_argument("source"); s.add_argument("manifest")
     v=sub.add_parser("verify",help="Compare a folder against a trusted manifest")
-    v.add_argument("manifest");v.add_argument("backup");v.add_argument("--report")
+    v.add_argument("manifest");v.add_argument("backup");v.add_argument("--report");v.add_argument("--html")
+    sub.add_parser("demo",help="Run a synthetic comparison without selecting personal files")
     sub.add_parser("gui",help="Open the desktop folder comparison interface")
     sub.add_parser("self-test",help="Run offline tests using temporary synthetic files")
     args=parser.parse_args()
     try:
         if args.command=="self-test":
             return 0 if unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(Checks)).wasSuccessful() else 2
+        if args.command=="demo":
+            return demo()
         if args.command=="gui":
             return gui()
         if args.command=="snapshot":
@@ -400,6 +464,8 @@ def main():
         print(summary(report))
         if args.report:
             save_new(args.report,report,protected)
+        if args.html:
+            save_html(args.html,report,protected)
         return exit_code(report)
     except (OSError,ValueError,RuntimeError,ImportError) as exc:
         print(f"Verification stopped: {exc}",file=sys.stderr)

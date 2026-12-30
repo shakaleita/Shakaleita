@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DS9 BackupCheck 1.0.1 — local, read-only SHA-256 backup verification."""
+"""DS9 BackupCheck 1.0.2 — local, read-only SHA-256 backup verification."""
 import argparse
 import datetime as dt
 import hashlib
@@ -12,7 +12,7 @@ import sys
 import tempfile
 import unittest
 
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 LIMIT = 200_000
 MAX_MANIFEST = 100 * 1024 * 1024
 CHUNK = 1024 * 1024
@@ -41,7 +41,11 @@ def hash_file(path):
     stream = path.open("rb") if os.name == "nt" else os.fdopen(os.open(path, flags), "rb")
     with stream:
         opened = os.fstat(stream.fileno())
-        if not stat.S_ISREG(opened.st_mode) or fingerprint(before) != fingerprint(opened):
+        # Windows path and handle stat implementations can report different
+        # identity/timestamp fields. Compare stable metadata within each API.
+        cross_match = (before.st_size == opened.st_size and
+                       before.st_mtime_ns // 1_000_000_000 == opened.st_mtime_ns // 1_000_000_000) if os.name == "nt" else fingerprint(before) == fingerprint(opened)
+        if not stat.S_ISREG(opened.st_mode) or not cross_match:
             raise ValueError("File changed before read")
         digest = hashlib.sha256()
         n = 0
@@ -53,7 +57,7 @@ def hash_file(path):
             n += len(data)
         after = os.fstat(stream.fileno())
     current = path.lstat()
-    if is_link(current) or fingerprint(before) != fingerprint(after) or fingerprint(after) != fingerprint(current) or n != before.st_size:
+    if is_link(current) or fingerprint(opened) != fingerprint(after) or fingerprint(before) != fingerprint(current) or n != before.st_size:
         raise ValueError("File changed while hashing")
     return {"size": n, "sha256": digest.hexdigest()}
 

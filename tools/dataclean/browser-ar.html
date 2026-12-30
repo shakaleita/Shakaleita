@@ -1,0 +1,122 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>DS9 DataClean — فحص جودة البيانات</title><style>
+*{box-sizing:border-box}body{margin:0;background:#0a1427;color:#edf4ff;font:16px/1.65 system-ui,Tahoma,Arial,sans-serif}header{background:radial-gradient(ellipse at 90% 0,#24506a,transparent 60%),#11243b;padding:40px max(24px,calc((100vw - 1040px)/2))}header small{letter-spacing:.1em;color:#60dfc9;font-weight:700}h1{font-size:clamp(29px,5vw,49px);line-height:1.2;margin:12px 0}header p{color:#c2d5e7;max-width:760px}main{max-width:1088px;margin:auto;padding:24px}section,.metric{background:#14243a;border:1px solid #2c4561;padding:20px;border-radius:12px;margin-bottom:16px}label{display:block;font-weight:650;margin-top:12px}input,select{font:inherit;width:100%;background:#0a1427;color:#edf4ff;border:1px solid #59708b;padding:10px;margin:6px 0 12px;border-radius:7px}button{font:inherit;font-weight:700;border:1px solid #53708c;border-radius:8px;padding:11px 16px;background:#1d3650;color:white;cursor:pointer}button.primary{background:#60dfc9;color:#0a2431;border-color:#60dfc9}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #60dfc9;outline-offset:3px}.buttons{display:flex;flex-wrap:wrap;gap:10px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.metric span{color:#b8c9dd;font-size:13px}.metric strong{display:block;font-size:29px;color:#60dfc9}#status{font-weight:700;color:#9fdfed}table{border-collapse:collapse;width:100%}td,th{padding:9px;border-bottom:1px solid #30455c;text-align:start}footer{font-size:14px;color:#b8c9dd}h2{font-size:21px;margin:12px 0}li{margin:5px 0}@media(max-width:500px){main{padding:14px}.buttons button{width:100%}}
+</style></head><body><header><small>DIGITAL SOLUTION 9 / DATACLEAN</small><h1>اكتشف مشكلات بياناتك قبل استيرادها.</h1><p>أداة مجانية لفحص جودة ملفات CSV بخصوصية. افتح هذا الملف في المتصفح دون Python أو حساب أو خادم.</p></header><main><section><label for="file">اختر ملف CSV</label><input id="file" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values"><label for="delimiter">الفاصل</label><select id="delimiter"><option value=",">فاصلة</option><option value=";">فاصلة منقوطة</option><option value="&#9;">جدولة</option><option value="|">خط عمودي</option></select><div class="buttons"><button id="audit" class="primary">فحص الملف</button><button id="demo">جرّب المثال الاصطناعي</button><button id="export" disabled>تصدير تقرير JSON</button></div><p id="status" role="status" aria-live="polite">اختر ملفاً أو جرّب المثال الاصطناعي.</p></section><div id="result"></div><footer>تبقى الملفات في هذا المتصفح. لا تتضمن التقارير قيم الخلايا أو أسماء الأعمدة أو مسارات الملفات. قد تكون القيم التي تشبه الصيغ مشروعة، مثل الأعداد السالبة. لا تكشف الأداة البرمجيات الخبيثة ولا تصلح البيانات. الحدود: UTF-8، و10 ميبيبايت، و50 ألف سجل، و256 عموداً، و65,536 حرفاً للحقل.</footer></main><script>
+/* DS9 CORE START */
+"use strict";
+const LIMIT_BYTES=10*1024*1024, LIMIT_ROWS=50000, LIMIT_COLS=256, LIMIT_FIELD=65536;
+function formulaLike(value){
+  const s=value.replace(/^[\s\uFEFF]+/u,"");
+  return /^[\t\r\n]/.test(value)||/^[=+\-@\uFF1D\uFF0B\uFF0D\uFF20]/u.test(s);
+}
+function auditCSV(text, delimiter=","){
+  if(![",",";","\t","|"].includes(delimiter))throw Error("DELIMITER");
+  if(text.length>LIMIT_BYTES||text.includes("\0"))throw Error("INPUT");
+  if(text.charCodeAt(0)===0xFEFF)text=text.slice(1);
+  let header=null,row=[],field="",state=0,started=false,n=0,well=0;
+  const seen=new Set(), findings={ragged:0,duplicates:0,blankRows:0,formulaRows:0,formulaCells:0,blankCells:0,blankHeaders:0,duplicateHeaders:0,formulaHeaders:0};
+  const examples={ragged:[],duplicates:[],blankRows:[],formulaRows:[]};
+  let columns=[];
+  const mark=(kind,record)=>{findings[kind]++;if(examples[kind].length<20)examples[kind].push(record);};
+  function add(ch){field+=ch;if(field.length>LIMIT_FIELD)throw Error("FIELD_LIMIT");}
+  function cell(){row.push(field);if(row.length>LIMIT_COLS)throw Error("COLUMN_LIMIT");field="";state=0;}
+  function record(){
+    cell();
+    if(header===null){
+      header=row;
+      const norm=header.map(x=>x.trim().toLowerCase());
+      const counts=new Map();
+      for(const x of norm)counts.set(x,(counts.get(x)||0)+1);
+      findings.blankHeaders=norm.filter(x=>!x).length;
+      findings.duplicateHeaders=norm.filter(x=>x&&counts.get(x)>1).length;
+      findings.formulaHeaders=header.filter(formulaLike).length;
+      findings.formulaCells=findings.formulaHeaders;
+      columns=header.map((_,i)=>({column:i+1,blank:0,formula:0}));
+    }else{
+      n++;if(n>LIMIT_ROWS)throw Error("ROW_LIMIT");
+      const k=n+1;
+      const flags=row.map(formulaLike);
+      findings.formulaCells+=flags.filter(Boolean).length;
+      if(flags.some(Boolean))mark("formulaRows",k);
+      if(row.every(x=>!x.trim()))mark("blankRows",k);
+      if(row.length!==header.length)mark("ragged",k);
+      else{
+        well++;
+        row.forEach((v,i)=>{
+          if(!v.trim()){columns[i].blank++;findings.blankCells++;}
+          if(flags[i])columns[i].formula++;
+        });
+        const key=JSON.stringify(row);
+        if(seen.has(key))mark("duplicates",k);else seen.add(key);
+      }
+    }
+    row=[];started=false;
+  }
+  for(let i=0;i<text.length;i++){
+    const ch=text[i];started=true;
+    if(state===2){
+      if(ch==='"'){if(text[i+1]==='"'){add('"');i++;}else state=3;}
+      else add(ch);
+      continue;
+    }
+    if(ch===delimiter){cell();continue;}
+    if(ch==="\n"||ch==="\r"){if(ch==="\r"&&text[i+1]==="\n")i++;record();continue;}
+    if(state===3)throw Error("QUOTE");
+    if(ch==='"'){if(state!==0)throw Error("QUOTE");state=2;continue;}
+    state=1;add(ch);
+  }
+  if(state===2)throw Error("QUOTE");
+  if(started||row.length||field.length||state===3)record();
+  if(header===null)throw Error("EMPTY");
+  return {schema:"ds9-dataclean-browser/v1",status:n===0?"NO_DATA":Object.values(findings).some(Boolean)?"REVIEW":"NO_FINDINGS",dataRecords:n,wellShapedRecords:well,columnCount:header.length,findings,examples,columns};
+}
+function demo(){return auditCSV("id,amount,note\n1,20,ok\n1,20,ok\n2,,=DEMO\n3,99\n");}
+/* DS9 CORE END */
+const T={"title":"اكتشف مشكلات بياناتك قبل استيرادها.","sub":"أداة مجانية لفحص جودة ملفات CSV بخصوصية. افتح هذا الملف في المتصفح دون Python أو حساب أو خادم.","pick":"اختر ملف CSV","delim":"الفاصل","comma":"فاصلة","semi":"فاصلة منقوطة","tab":"جدولة","pipe":"خط عمودي","audit":"فحص الملف","demo":"جرّب المثال الاصطناعي","export":"تصدير تقرير JSON","idle":"اختر ملفاً أو جرّب المثال الاصطناعي.","busy":"جارٍ الفحص محلياً…","review":"توجد ملاحظات تستدعي المراجعة","clean":"لا توجد ملاحظات ضمن نطاق الفحص","nodata":"لا توجد سجلات بيانات","error":"توقف الفحص. تحقق من ترميز الملف وصيغة CSV وحدود الحجم.","noFile":"اختر ملف CSV.","large":"يتجاوز حجم الملف 10 ميبيبايت.","notice":"تبقى الملفات في هذا المتصفح. لا تتضمن التقارير قيم الخلايا أو أسماء الأعمدة أو مسارات الملفات. قد تكون القيم التي تشبه الصيغ مشروعة، مثل الأعداد السالبة. لا تكشف الأداة البرمجيات الخبيثة ولا تصلح البيانات. الحدود: UTF-8، و10 ميبيبايت، و50 ألف سجل، و256 عموداً، و65,536 حرفاً للحقل.","records":"سجلات البيانات","cols":"الأعمدة","ragged":"سجلات غير متسقة","duplicates":"سجلات مكررة","blankCells":"خلايا فارغة","formulaCells":"خلايا تشبه الصيغ","details":"تفاصيل الملاحظات","column":"العمود","formula":"تشبه الصيغ","blank":"فارغة","blankRows":"سجلات فارغة","formulaRows":"سجلات تحتوي على ما يشبه الصيغ","blankHeaders":"عناوين فارغة","duplicateHeaders":"عناوين مكررة","formulaHeaders":"عناوين تشبه الصيغ","examples":"أرقام سجلات للمراجعة (حتى 20)","profiles":"ملخص الأعمدة (السجلات المتسقة فقط)","none":"لا يوجد"};
+
+const $=id=>document.getElementById(id);
+let current=null;
+function node(tag,value,parent){const el=document.createElement(tag);el.textContent=String(value);parent.append(el);return el;}
+function clear(){current=null;$("result").replaceChildren();$("export").disabled=true;}
+function present(report){
+ current=report;
+ $("status").textContent=report.status==="REVIEW"?T.review:report.status==="NO_DATA"?T.nodata:T.clean;
+ const root=$("result");root.replaceChildren();
+ const grid=document.createElement("div");grid.className="metrics";root.append(grid);
+ for(const [label,val] of [[T.records,report.dataRecords],[T.cols,report.columnCount],[T.ragged,report.findings.ragged],[T.duplicates,report.findings.duplicates],[T.blankCells,report.findings.blankCells],[T.formulaCells,report.findings.formulaCells]]){
+   const card=document.createElement("div");card.className="metric";grid.append(card);node("span",label,card);node("strong",val.toLocaleString(),card);
+ }
+ const sec=document.createElement("section");root.append(sec);node("h2",T.details,sec);
+ const list=document.createElement("ul");sec.append(list);
+ for(const k of ["blankRows","formulaRows","blankHeaders","duplicateHeaders","formulaHeaders"])node("li",T[k]+": "+report.findings[k],list);
+ node("h2",T.examples,sec);
+ const exampleList=document.createElement("ul");sec.append(exampleList);
+ for(const [key,items] of Object.entries(report.examples))node("li",T[key]+": "+(items.join(", ")||T.none),exampleList);
+ const profiles=document.createElement("section");root.append(profiles);node("h2",T.profiles,profiles);
+ const table=document.createElement("table");profiles.append(table);const head=table.createTHead().insertRow();
+ for(const label of [T.column,T.blank,T.formula])node("th",label,head).scope="col";
+ const body=table.createTBody();
+ for(const c of report.columns){const row=body.insertRow();for(const v of [c.column,c.blank,c.formula])node("td",v,row);}
+ $("export").disabled=false;
+}
+function lock(busy){for(const id of ["audit","demo","file","delimiter"])$(id).disabled=busy;}
+$("demo").addEventListener("click",()=>{clear();present(demo());});
+$("audit").addEventListener("click",async()=>{
+ clear();
+ const file=$("file").files[0];if(!file){$("status").textContent=T.noFile;return;}
+ if(file.size>LIMIT_BYTES){$("status").textContent=T.large;return;}
+ lock(true);$("status").textContent=T.busy;
+ try{
+   const text=new TextDecoder("utf-8",{fatal:true}).decode(await file.arrayBuffer());
+   await new Promise(resolve=>setTimeout(resolve,0));
+   present(auditCSV(text,$("delimiter").value));
+ }catch(e){clear();$("status").textContent=T.error;}finally{lock(false);}
+});
+$("file").addEventListener("change",()=>{clear();$("status").textContent=T.idle;});
+$("delimiter").addEventListener("change",()=>{clear();$("status").textContent=T.idle;});
+$("export").addEventListener("click",()=>{
+ if(!current)return;
+ const url=URL.createObjectURL(new Blob([JSON.stringify(current,null,2)+"\n"],{type:"application/json"}));
+ const a=document.createElement("a");a.href=url;a.download="DS9-DataClean-report.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+
+</script></body></html>

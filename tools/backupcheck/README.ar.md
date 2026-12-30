@@ -2,6 +2,10 @@
 
 # DS9 BackupCheck — تحقق من سلامة نسخك الاحتياطية
 
+
+![مخطط آلية عمل الأداة](portfolio-cover.svg)
+
+
 **ملفاتك تستحق أكثر من مجرد نسخة احتياطية. تستحق دليلاً على سلامتها.**
 
 [English](README.md) · [تحميل التطبيق مجاناً](https://raw.githubusercontent.com/shakaleita/Shakaleita/main/tools/backupcheck/backupcheck.py) · [نتائج الاختبارات](https://github.com/shakaleita/Shakaleita/actions/workflows/backupcheck.yml)

@@ -8,6 +8,10 @@ BackupCheck compares original files with a backup or restored folder, and identi
 
 [Download the standalone Python application](https://raw.githubusercontent.com/shakaleita/Shakaleita/main/tools/backupcheck/backupcheck.py) · [Digital Solution 9](https://digitalsolution9.com/)
 
+## Version 1.2 — choose your language
+
+Launch the separate Arabic desktop presentation with `python backupcheck.py gui --lang ar`, or the English presentation with `python backupcheck.py gui --lang en`. Arabic labels and verification summaries are localized; technical diagnostics and exported HTML/JSON reports remain in English. Visual acceptance on each desktop platform is still pending.
+
 ## Version 1.1 — inspect your results, not just a status
 
 Create printable, offline HTML verification reports alongside JSON evidence. Reports escape filenames and contain no external resources or scripts. Use the synthetic demonstration before selecting any personal folders:

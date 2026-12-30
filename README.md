@@ -43,22 +43,18 @@
 
 <sub>Portfolio scope: local demos, MVPs and engineering reviews. No production-deployment, independently audited security or customer-usage claims are implied by these examples.</sub>
 
-## Free software for everyone — DS9 BackupCheck
+## DS9 Free Tools — useful software, free for everyone
 
-**Your backup deserves proof.**
+**Private by design. Practical by purpose. Free to use.**
 
-A free, local backup verification and SHA-256 file integrity checker for Windows, macOS and Linux. Compare an original folder with a USB drive, external disk or restored folder; discover missing, modified and extra files before relying on a copy. Create trusted checksum manifests and export JSON verification reports.
+| Utility | What it helps you do | Download and evidence |
+| --- | --- | --- |
+| **BackupCheck 1.3** | Verify backups with SHA-256, identify differences, track progress and export verification reports. | [Source](tools/backupcheck) · [Tests](https://github.com/shakaleita/Shakaleita/actions/workflows/backupcheck.yml) |
+| **DataClean 1.0** | Check CSV exports for duplicates, missing values, inconsistent records and formula-like cells before importing. | [Source](tools/dataclean) · [Tests](https://github.com/shakaleita/Shakaleita/actions/workflows/dataclean.yml) |
 
-- Desktop folder comparison, command-line workflows, printable HTML reports and a synthetic demonstration.
-- No account, subscription, cloud uploads, API keys or third-party Python packages.
-- Read-only verification of source files; explicit incomplete-scan reporting.
-- MIT-licensed new utility; not a full backup service or certified disaster-recovery system.
+Each utility offers separate English and Arabic desktop launch modes and documentation. No accounts, subscriptions or cloud uploads. Source packages include Windows launchers and SHA-256 checksums; Python 3.10+ is required. These are focused utilities, not certified enterprise backup or data-governance suites.
 
-[**Download BackupCheck (.py)**](https://raw.githubusercontent.com/shakaleita/Shakaleita/main/tools/backupcheck/backupcheck.py) · [Documentation and source](tools/backupcheck) · [Automated checks](https://github.com/shakaleita/Shakaleita/actions/workflows/backupcheck.yml)
-
-Install Python 3.10+ and run `python backupcheck.py gui`. The CLI also supports `compare`, `snapshot`, `verify` and `self-test`.
-
-If this helps protect your files, share the project with someone who needs to verify their backups.
+[Explore DS9 Free Tools](https://digitalsolution9.com/portfolio/free-tools/) · [Source package builds](https://github.com/shakaleita/Shakaleita/actions/workflows/free-tools-packages.yml) · [العربية](https://digitalsolution9.com/ar/%d8%a3%d9%84%d8%a3%d8%b9%d9%85%d8%a7%d9%84-%d8%a7%d9%84%d8%b3%d8%a7%d8%a8%d9%82%d8%a9/free-tools-ar/)
 
 ## Engineering for recoverability
 

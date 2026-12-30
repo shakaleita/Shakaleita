@@ -1,0 +1,38 @@
+name: DataClean verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/dataclean/**'
+      - '.github/workflows/dataclean.yml'
+  pull_request:
+    paths:
+      - 'tools/dataclean/**'
+      - '.github/workflows/dataclean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile tools/dataclean/dataclean.py
+      - run: python tools/dataclean/dataclean.py self-test
+      - run: python tools/dataclean/dataclean.py demo --html demo-en.html
+      - run: python tools/dataclean/dataclean.py demo --html demo-ar.html --lang ar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dataclean-demo-${{ matrix.os }}
+          path: |
+            demo-en.html
+            demo-ar.html
+          if-no-files-found: error

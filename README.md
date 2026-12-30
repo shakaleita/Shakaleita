@@ -27,7 +27,7 @@
 <img src="assets/DS9-c.png" width="120" alt="DS9 logo"/></td>
 <td width="79%" valign="middle">
 <h3>Don't just read the code. Make it prove itself.</h3>
-<p>Digital Solution 9 brings together 39 public code repositories and a free backup-verification utility across business operations, healthcare workflows, commerce, automation and education. The focus is not just what a screen looks like, but what happens when a real workflow meets an invalid request.</p>
+<p>Digital Solution 9 brings together 39 public code repositories and two free standalone utilities across business operations, healthcare workflows, commerce, automation and education. The focus is not just what a screen looks like, but what happens when a real workflow meets an invalid request.</p>
 <p>Explore the implementations, follow a reproducible example and inspect the engineering evidence. If something helps you build or learn, star the project, download its source or share a reproducible improvement.</p>
 </td>
 </tr>
@@ -35,7 +35,7 @@
 
 <table>
 <tr>
-<td width="33%" align="center"><strong>39 + 1</strong><br/><sub>PUBLIC PROJECT REPOS + FREE TOOL</sub></td>
+<td width="33%" align="center"><strong>39 + 2</strong><br/><sub>PUBLIC PROJECT REPOS + FREE TOOLS</sub></td>
 <td width="34%" align="center"><strong>6</strong><br/><sub>FEATURED SYSTEMS</sub></td>
 <td width="33%" align="center"><strong>3</strong><br/><sub>DOCUMENTED ENGINEERING CASES</sub></td>
 </tr>
@@ -44,6 +44,8 @@
 <sub>Portfolio scope: local demos, MVPs and engineering reviews. No production-deployment, independently audited security or customer-usage claims are implied by these examples.</sub>
 
 ## DS9 Free Tools — useful software, free for everyone
+
+<table><tr><td width="50%"><a href="tools/backupcheck"><img src="tools/backupcheck/portfolio-cover.svg" width="100%" alt="BackupCheck workflow diagram"/></a></td><td width="50%"><a href="tools/dataclean"><img src="tools/dataclean/portfolio-cover.svg" width="100%" alt="DataClean workflow diagram"/></a></td></tr></table>
 
 ### Try before you install
 
@@ -106,13 +108,13 @@ A selection of six working demonstrations spanning collaboration, commerce, sche
 <table>
 <tr>
 <td width="50%" valign="top">
-  <a href="https://github.com/shakaleita/teamforge-saas"><img src="assets/icons/teamforge.svg" width="48" height="48" alt="TeamForge project icon"/></a><br/>
+  <a href="https://github.com/shakaleita/teamforge-saas"><img src="https://raw.githubusercontent.com/shakaleita/teamforge-saas/main/docs/portfolio-cover.svg" width="240" alt="TeamForge project workflow diagram"/></a><br/>
   <strong><a href="https://github.com/shakaleita/teamforge-saas">TeamForge</a></strong><br/>
   Workspace task boards, Kanban flows and activity history.<br/>
   <sub>React · FastAPI · SQLite</sub>
 </td>
 <td width="50%" valign="top">
-  <a href="https://github.com/shakaleita/Mercato-E-Commerce-Platform"><img src="assets/icons/mercato.svg" width="48" height="48" alt="Mercato project icon"/></a><br/>
+  <a href="https://github.com/shakaleita/Mercato-E-Commerce-Platform"><img src="https://raw.githubusercontent.com/shakaleita/Mercato-E-Commerce-Platform/main/docs/portfolio-cover.svg" width="240" alt="Mercato project workflow diagram"/></a><br/>
   <strong><a href="https://github.com/shakaleita/Mercato-E-Commerce-Platform">Mercato</a></strong><br/>
   Inventory management and transaction-safe checkout.<br/>
   <sub>React · FastAPI · SQLite</sub>
@@ -120,13 +122,13 @@ A selection of six working demonstrations spanning collaboration, commerce, sche
 </tr>
 <tr>
 <td width="50%" valign="top">
-  <a href="https://github.com/shakaleita/ClinicFlow-Medical-Booking-System"><img src="assets/icons/clinicflow.svg" width="48" height="48" alt="ClinicFlow project icon"/></a><br/>
+  <a href="https://github.com/shakaleita/ClinicFlow-Medical-Booking-System"><img src="https://raw.githubusercontent.com/shakaleita/ClinicFlow-Medical-Booking-System/main/docs/portfolio-cover.svg" width="240" alt="ClinicFlow project workflow diagram"/></a><br/>
   <strong><a href="https://github.com/shakaleita/ClinicFlow-Medical-Booking-System">ClinicFlow</a></strong><br/>
   Clinic scheduling with availability and rescheduling rules.<br/>
   <sub>React · FastAPI · SQLite</sub>
 </td>
 <td width="50%" valign="top">
-  <a href="https://github.com/shakaleita/Pipeline-Sales-CRM"><img src="assets/icons/pipeline.svg" width="48" height="48" alt="Pipeline project icon"/></a><br/>
+  <a href="https://github.com/shakaleita/Pipeline-Sales-CRM"><img src="https://raw.githubusercontent.com/shakaleita/Pipeline-Sales-CRM/main/docs/portfolio-cover.svg" width="240" alt="Pipeline project workflow diagram"/></a><br/>
   <strong><a href="https://github.com/shakaleita/Pipeline-Sales-CRM">Pipeline</a></strong><br/>
   Deal stages, sales activity and weighted pipeline forecasts.<br/>
   <sub>React · FastAPI · SQLite</sub>
@@ -134,13 +136,13 @@ A selection of six working demonstrations spanning collaboration, commerce, sche
 </tr>
 <tr>
 <td width="50%" valign="top">
-  <a href="https://github.com/shakaleita/UptimePilot-API-Monitoring"><img src="assets/icons/uptimepilot.svg" width="48" height="48" alt="UptimePilot project icon"/></a><br/>
+  <a href="https://github.com/shakaleita/UptimePilot-API-Monitoring"><img src="https://raw.githubusercontent.com/shakaleita/UptimePilot-API-Monitoring/main/docs/portfolio-cover.svg" width="240" alt="UptimePilot project workflow diagram"/></a><br/>
   <strong><a href="https://github.com/shakaleita/UptimePilot-API-Monitoring">UptimePilot</a></strong><br/>
   HTTP checks, uptime history and reliability reporting.<br/>
   <sub>React · FastAPI · SQLite</sub>
 </td>
 <td width="50%" valign="top">
-  <a href="https://github.com/shakaleita/agenthub-api"><img src="assets/icons/agenthub.svg" width="48" height="48" alt="AgentHub API project icon"/></a><br/>
+  <a href="https://github.com/shakaleita/agenthub-api"><img src="https://raw.githubusercontent.com/shakaleita/agenthub-api/main/docs/portfolio-cover.svg" width="240" alt="AgentHub API project workflow diagram"/></a><br/>
   <strong><a href="https://github.com/shakaleita/agenthub-api">AgentHub API</a></strong><br/>
   Deterministic rules engine with execution audit history.<br/>
   <sub>Python · FastAPI · SQLite</sub>
@@ -150,17 +152,17 @@ A selection of six working demonstrations spanning collaboration, commerce, sche
 
 ## Portfolio insights
 
-A visual overview of the **21 original public code repositories** by project area and primary technology stack. These figures describe the portfolio, not traffic, customer usage or business performance.
+A visual overview of the **39 public code repositories** by project area and primary technology stack. These figures describe the portfolio, not traffic, customer usage or business performance.
 
 <div align="center">
-<img src="assets/motion-project-areas-donut.svg" width="100%" alt="Animated doughnut chart of public projects by area: 12 business systems, 6 content and communication, 2 monitoring and automation, 1 legacy review." />
+<img src="assets/motion-project-areas-donut.svg" width="100%" alt="Public projects by primary domain: 17 business, 8 healthcare, 7 automation and data, 6 education and attendance, 1 legacy review." />
 
 <br/>
 
-<img src="assets/motion-technology-stacks.svg" width="100%" alt="Animated bar chart of primary technology stacks: 10 React and FastAPI, 4 Node and Express, 4 Python-first tools, 2 Laravel, 1 legacy integration." />
+<img src="assets/motion-technology-stacks.svg" width="100%" alt="Primary technology stacks: 18 C# and .NET, 10 React and FastAPI, 4 Node and Express, 4 Python-first, 2 Laravel, 1 legacy integration." />
 </div>
 
-<sub>Each of the 21 original public projects is counted once per chart; the 18 newer .NET engineering examples are listed separately. Classification is based on the linked repository descriptions. Animated vector graphics use SVG motion rather than embedded JavaScript or a GIF.</sub>
+<sub>Each of the 39 public projects is counted once per chart; the two free tools are counted separately. Classification is based on the project descriptions. The graphics are static SVGs for clarity and accessibility.</sub>
 
 ## Engineering workflows
 
@@ -195,13 +197,13 @@ Software for day-to-day operations, administrative work and business workflows.
 <table>
 <tr>
 <td width="50%" valign="top">
-  <a href="https://github.com/shakaleita/nexacrm"><img src="assets/icons/nexacrm.svg" width="48" height="48" alt="NexaCRM project icon"/></a><br/>
+  <a href="https://github.com/shakaleita/nexacrm"><img src="https://raw.githubusercontent.com/shakaleita/nexacrm/main/docs/portfolio-cover.svg" width="240" alt="NexaCRM project workflow diagram"/></a><br/>
   <strong><a href="https://github.com/shakaleita/nexacrm">NexaCRM</a></strong><br/>
   Companies, contacts, deals and scheduled follow-ups.<br/>
   <sub>Node.js · Express · SQLite</sub>
 </td>
 <td width="50%" valign="top">
-  <a href="https://github.com/shakaleita/bizflow-erp"><img src="assets/icons/bizflow.svg" width="48" height="48" alt="BizFlow ERP project icon"/></a><br/>
+  <a href="https://github.com/shakaleita/bizflow-erp"><img src="https://raw.githubusercontent.com/shakaleita/bizflow-erp/main/docs/portfolio-cover.svg" width="240" alt="BizFlow ERP project workflow diagram"/></a><br/>
   <strong><a href="https://github.com/shakaleita/bizflow-erp">BizFlow ERP</a></strong><br/>
   Suppliers, purchase orders, stock receipts and inventory.<br/>
   <sub>Python · Flask · SQLite</sub>
@@ -209,13 +211,13 @@ Software for day-to-day operations, administrative work and business workflows.
 </tr>
 <tr>
 <td width="50%" valign="top">
-  <a href="https://github.com/shakaleita/supportdesk-saas"><img src="assets/icons/supportdesk.svg" width="48" height="48" alt="SupportDesk project icon"/></a><br/>
+  <a href="https://github.com/shakaleita/supportdesk-saas"><img src="https://raw.githubusercontent.com/shakaleita/supportdesk-saas/main/docs/portfolio-cover.svg" width="240" alt="SupportDesk project workflow diagram"/></a><br/>
   <strong><a href="https://github.com/shakaleita/supportdesk-saas">SupportDesk</a></strong><br/>
   Support tickets, assignment, queues and internal notes.<br/>
   <sub>Node.js · Express · SQLite</sub>
 </td>
 <td width="50%" valign="top">
-  <a href="https://github.com/shakaleita/laravel-inventory"><img src="assets/icons/laravel-inventory.svg" width="48" height="48" alt="Laravel Inventory project icon"/></a><br/>
+  <a href="https://github.com/shakaleita/laravel-inventory"><img src="https://raw.githubusercontent.com/shakaleita/laravel-inventory/main/docs/portfolio-cover.svg" width="240" alt="Laravel Inventory project workflow diagram"/></a><br/>
   <strong><a href="https://github.com/shakaleita/laravel-inventory">Laravel Inventory</a></strong><br/>
   Stock movements, SKU constraints and reorder alerts.<br/>
   <sub>PHP · Laravel · MySQL</sub>
@@ -223,13 +225,13 @@ Software for day-to-day operations, administrative work and business workflows.
 </tr>
 <tr>
 <td width="50%" valign="top">
-  <a href="https://github.com/shakaleita/recruitflow"><img src="assets/icons/recruitflow.svg" width="48" height="48" alt="RecruitFlow project icon"/></a><br/>
+  <a href="https://github.com/shakaleita/recruitflow"><img src="https://raw.githubusercontent.com/shakaleita/recruitflow/main/docs/portfolio-cover.svg" width="240" alt="RecruitFlow project workflow diagram"/></a><br/>
   <strong><a href="https://github.com/shakaleita/recruitflow">RecruitFlow</a></strong><br/>
   Job openings, applicants and hiring-stage workflows.<br/>
   <sub>Node.js · Express · SQLite</sub>
 </td>
 <td width="50%" valign="top">
-  <a href="https://github.com/shakaleita/invoicepilot"><img src="assets/icons/invoicepilot.svg" width="48" height="48" alt="InvoicePilot project icon"/></a><br/>
+  <a href="https://github.com/shakaleita/invoicepilot"><img src="https://raw.githubusercontent.com/shakaleita/invoicepilot/main/docs/portfolio-cover.svg" width="240" alt="InvoicePilot project workflow diagram"/></a><br/>
   <strong><a href="https://github.com/shakaleita/invoicepilot">InvoicePilot</a></strong><br/>
   Customer invoices, tax calculations and payment states.<br/>
   <sub>Python · FastAPI · SQLite</sub>
@@ -237,13 +239,13 @@ Software for day-to-day operations, administrative work and business workflows.
 </tr>
 <tr>
 <td width="50%" valign="top">
-  <a href="https://github.com/shakaleita/teamtask"><img src="assets/icons/teamtask.svg" width="48" height="48" alt="TeamTask project icon"/></a><br/>
+  <a href="https://github.com/shakaleita/teamtask"><img src="https://raw.githubusercontent.com/shakaleita/teamtask/main/docs/portfolio-cover.svg" width="240" alt="TeamTask project workflow diagram"/></a><br/>
   <strong><a href="https://github.com/shakaleita/teamtask">TeamTask</a></strong><br/>
   Team task board with assignments and priorities.<br/>
   <sub>Node.js · Express · SQLite</sub>
 </td>
 <td width="50%" valign="top">
-  <a href="https://github.com/shakaleita/shopadmin"><img src="assets/icons/shopadmin.svg" width="48" height="48" alt="ShopAdmin project icon"/></a><br/>
+  <a href="https://github.com/shakaleita/shopadmin"><img src="https://raw.githubusercontent.com/shakaleita/shopadmin/main/docs/portfolio-cover.svg" width="240" alt="ShopAdmin project workflow diagram"/></a><br/>
   <strong><a href="https://github.com/shakaleita/shopadmin">ShopAdmin</a></strong><br/>
   Product catalogue, orders and fulfilment status.<br/>
   <sub>PHP · Laravel · MySQL</sub>
@@ -258,13 +260,13 @@ Products built around better access to information and smoother digital experien
 <table>
 <tr>
 <td width="50%" valign="top">
-  <a href="https://github.com/shakaleita/KnowBase-Document-Search"><img src="assets/icons/knowbase.svg" width="48" height="48" alt="KnowBase project icon"/></a><br/>
+  <a href="https://github.com/shakaleita/KnowBase-Document-Search"><img src="https://raw.githubusercontent.com/shakaleita/KnowBase-Document-Search/main/docs/portfolio-cover.svg" width="240" alt="KnowBase project workflow diagram"/></a><br/>
   <strong><a href="https://github.com/shakaleita/KnowBase-Document-Search">KnowBase</a></strong><br/>
   Document search, revision snapshots and knowledge retrieval.<br/>
   <sub>React · FastAPI · SQLite</sub>
 </td>
 <td width="50%" valign="top">
-  <a href="https://github.com/shakaleita/CourseCraft-Learning"><img src="assets/icons/coursecraft.svg" width="48" height="48" alt="CourseCraft project icon"/></a><br/>
+  <a href="https://github.com/shakaleita/CourseCraft-Learning"><img src="https://raw.githubusercontent.com/shakaleita/CourseCraft-Learning/main/docs/portfolio-cover.svg" width="240" alt="CourseCraft project workflow diagram"/></a><br/>
   <strong><a href="https://github.com/shakaleita/CourseCraft-Learning">CourseCraft</a></strong><br/>
   Courses, learner progress and completion reports.<br/>
   <sub>React · FastAPI · SQLite</sub>
@@ -272,13 +274,13 @@ Products built around better access to information and smoother digital experien
 </tr>
 <tr>
 <td width="50%" valign="top">
-  <a href="https://github.com/shakaleita/PulseChat-Real-Time-Messaging"><img src="assets/icons/pulsechat.svg" width="48" height="48" alt="PulseChat project icon"/></a><br/>
+  <a href="https://github.com/shakaleita/PulseChat-Real-Time-Messaging"><img src="https://raw.githubusercontent.com/shakaleita/PulseChat-Real-Time-Messaging/main/docs/portfolio-cover.svg" width="240" alt="PulseChat project workflow diagram"/></a><br/>
   <strong><a href="https://github.com/shakaleita/PulseChat-Real-Time-Messaging">PulseChat</a></strong><br/>
   Room-based messaging and checked WebSocket workflows.<br/>
   <sub>React · FastAPI · WebSockets</sub>
 </td>
 <td width="50%" valign="top">
-  <a href="https://github.com/shakaleita/InsightLab-Business-Analytics"><img src="assets/icons/insightlab.svg" width="48" height="48" alt="InsightLab project icon"/></a><br/>
+  <a href="https://github.com/shakaleita/InsightLab-Business-Analytics"><img src="https://raw.githubusercontent.com/shakaleita/InsightLab-Business-Analytics/main/docs/portfolio-cover.svg" width="240" alt="InsightLab project workflow diagram"/></a><br/>
   <strong><a href="https://github.com/shakaleita/InsightLab-Business-Analytics">InsightLab</a></strong><br/>
   CSV sales analytics, filters and trend reporting.<br/>
   <sub>React · FastAPI · SQLite</sub>
@@ -286,13 +288,13 @@ Products built around better access to information and smoother digital experien
 </tr>
 <tr>
 <td width="50%" valign="top">
-  <a href="https://github.com/shakaleita/PageCraft-Headless-CMS"><img src="assets/icons/pagecraft.svg" width="48" height="48" alt="PageCraft project icon"/></a><br/>
+  <a href="https://github.com/shakaleita/PageCraft-Headless-CMS"><img src="https://raw.githubusercontent.com/shakaleita/PageCraft-Headless-CMS/main/docs/portfolio-cover.svg" width="240" alt="PageCraft project workflow diagram"/></a><br/>
   <strong><a href="https://github.com/shakaleita/PageCraft-Headless-CMS">PageCraft</a></strong><br/>
   Versioned content with publishing and revision comparisons.<br/>
   <sub>React · FastAPI · SQLite</sub>
 </td>
 <td width="50%" valign="top">
-  <a href="https://github.com/shakaleita/helpbot-widget"><img src="assets/icons/helpbot.svg" width="48" height="48" alt="HelpBot Widget project icon"/></a><br/>
+  <a href="https://github.com/shakaleita/helpbot-widget"><img src="https://raw.githubusercontent.com/shakaleita/helpbot-widget/main/docs/portfolio-cover.svg" width="240" alt="HelpBot Widget project workflow diagram"/></a><br/>
   <strong><a href="https://github.com/shakaleita/helpbot-widget">HelpBot Widget</a></strong><br/>
   Embeddable FAQ search and lightweight self-service help.<br/>
   <sub>Python · Flask · JavaScript</sub>
@@ -305,7 +307,7 @@ Products built around better access to information and smoother digital experien
 <table>
 <tr>
 <td width="50%" valign="top">
-  <a href="https://github.com/shakaleita/Beautyfort-API"><img src="assets/icons/beautyfort.svg" width="48" height="48" alt="BeautyFort API project icon"/></a><br/>
+  <a href="https://github.com/shakaleita/Beautyfort-API"><img src="https://raw.githubusercontent.com/shakaleita/Beautyfort-API/master/docs/portfolio-cover.svg" width="240" alt="BeautyFort API project workflow diagram"/></a><br/>
   <strong><a href="https://github.com/shakaleita/Beautyfort-API">BeautyFort API</a></strong><br/>
   Legacy WooCommerce/SOAP integration security and migration review.<br/>
   <sub>Legacy integration · Disabled</sub>

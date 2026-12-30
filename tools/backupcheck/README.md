@@ -6,6 +6,16 @@ BackupCheck compares original files with a backup or restored folder, and identi
 
 [Download the standalone Python application](https://raw.githubusercontent.com/shakaleita/Shakaleita/main/tools/backupcheck/backupcheck.py) · [Digital Solution 9](https://digitalsolution9.com/)
 
+## Version 1.1 — inspect your results, not just a status
+
+Create printable, offline HTML verification reports alongside JSON evidence. Reports escape filenames and contain no external resources or scripts. Use the synthetic demonstration before selecting any personal folders:
+
+```powershell
+python backupcheck.py demo
+```
+
+Export an HTML report from the desktop interface, or use `--html` with `compare` and `verify`. Reports must be new files outside the scanned directories.
+
 ## Why use it?
 
 - Verify a USB drive, external hard drive, NAS copy or restored folder.
@@ -28,7 +38,7 @@ Choose the trusted original and its backup. Click **Verify backup**. Tkinter is 
 ## Command-line examples
 
 ```powershell
-python backupcheck.py compare "C:\Original" "E:\Backup"
+python backupcheck.py compare "C:\Original" "E:\Backup" --html "C:\Reports\verification.html"
 python backupcheck.py snapshot "C:\Original" "C:\Reports\trusted-manifest.json"
 python backupcheck.py verify "C:\Reports\trusted-manifest.json" "E:\Backup" --report "C:\Reports\verification.json"
 python backupcheck.py self-test
@@ -51,7 +61,7 @@ A match is **not** proof that a database, virtual machine, application or operat
 
 Use trusted, quiescent folders; do not scan actively modified or hostile directory trees. The program detects common file changes during hashing, but cannot provide a filesystem snapshot or defend against every concurrent filesystem race. Symlinks, junctions and special files are skipped and reported. There is a 200,000-entry scan limit and 100 MiB manifest limit. Files are hashed in 1 MiB chunks.
 
-Manifest/report files contain potentially sensitive relative filenames and checksums; keep them private. Manifests are not signed, so retain a trusted copy separately. GUI visual acceptance and independent security review are not complete.
+Manifest/report files contain potentially sensitive relative filenames and checksums; keep them private. Manifests are not signed, so retain a trusted copy separately. GUI visual acceptance and independent security review are not complete. HTML reports are limited to the first 10,000 entries per category; use JSON for the full list.
 
 ## Verification
 

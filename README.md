@@ -24,9 +24,9 @@
 <td width="21%" align="center" valign="middle">
 <img src="assets/DS9-c.png" width="120" alt="DS9 logo"/></td>
 <td width="79%" valign="middle">
-<h3>Built around real problems.</h3>
-<p>Digital Solution9 is a portfolio of software experiments and engineering case studies focused on clear interfaces, predictable workflows and dependable backend behaviour.</p>
-<p>Browse the systems, inspect the technical decisions, or follow the documented examples to run a project locally.</p>
+<h3>Don't just read the code. Make it prove itself.</h3>
+<p>Digital Solution 9 brings together 39 public code projects across business operations, healthcare workflows, commerce, automation and education. The focus is not just what a screen looks like, but what happens when a real workflow meets an invalid request.</p>
+<p>Explore the implementations, follow a reproducible example and inspect the engineering evidence. If something helps you build or learn, star the project, download its source or share a reproducible improvement.</p>
 </td>
 </tr>
 </table>
@@ -40,6 +40,29 @@
 </table>
 
 <sub>Portfolio scope: local demos, MVPs and engineering reviews. No production-deployment, independently audited security or customer-usage claims are implied by these examples.</sub>
+
+## Start with something that should never go wrong
+
+**Try a booking conflict, an invalid stock transfer or an overpayment. See the system reject it.**
+
+The .NET engineering lab now includes 18 live guided tours. Each executes a synthetic scenario in memory, deliberately attempts an invalid operation, and checks the expected final result. No saved workspace records are opened by the terminal tour.
+
+| Pick a challenge | Start exploring |
+| :-- | :-- |
+| **Prevent double bookings** | [Clinic management](https://github.com/shakaleita/Clinic-management-system) · [Source ZIP](https://github.com/shakaleita/Clinic-management-system/archive/refs/heads/main.zip) |
+| **Protect inventory** | [Inventory management](https://github.com/shakaleita/Inventory-management) · [Source ZIP](https://github.com/shakaleita/Inventory-management/archive/refs/heads/main.zip) |
+| **Reject an overpayment** | [Sales management](https://github.com/shakaleita/Sales-management-system) · [Source ZIP](https://github.com/shakaleita/Sales-management-system/archive/refs/heads/main.zip) |
+| **Prevent a stale correction** | [School administration](https://github.com/shakaleita/School-administration) · [Source ZIP](https://github.com/shakaleita/School-administration/archive/refs/heads/main.zip) |
+
+Install the .NET 10 SDK, extract or clone one of the repositories, open its directory and run:
+
+```bash
+dotnet run --file app/DS9.cs -- --tour
+```
+
+Prefer a visual workspace? Launch with `--web` and select **Try the guided engineering tour**. Each project links to its CI results, setup and documented limitations.
+
+[Browse all projects](#project-directory) · [Explore all 18 .NET workspaces](#net-engineering-lab) · [Visit Digital Solution 9](https://digitalsolution9.com/)
 
 ## Featured projects
 
@@ -262,7 +285,7 @@ Products built around better access to information and smoother digital experien
 
 **18 runnable local workspaces · C# / .NET 10 · Windows and Linux CI**
 
-The collection has progressed from domain-core examples to independent single-user local applications. Every repository includes a responsive browser workspace, terminal mode, domain-specific operation cards, bounded persistent journals and executable checks. Local browser access uses a temporary per-launch key, loopback/host/origin restrictions and stale-form rejection.
+The collection has progressed from domain-core examples to independent single-user local applications. Every repository includes a responsive browser workspace, terminal mode, domain-specific operation cards, bounded persistent journals, executable checks and an isolated guided engineering tour. Local browser access uses a temporary per-launch key, loopback/host/origin restrictions and stale-form rejection.
 
 ### Try a project
 

@@ -260,9 +260,21 @@ Products built around better access to information and smoother digital experien
 
 ## .NET engineering lab
 
-**18 projects · 18 successful initial CI workflows · .NET 10**
+**18 runnable local workspaces · C# / .NET 10 · Windows and Linux CI**
 
-Eighteen independent C# / .NET 10 domain-core modernization examples across education, healthcare, hospitality, inventory, property and business operations. Each includes executable regression checks, engineering notes and a GitHub Actions workflow. All 18 initial domain-check workflows reported success. These are bounded in-memory demonstrations, not the full legacy applications or production services. Archived code is separate pending provenance and security review.
+The collection has progressed from domain-core examples to independent single-user local applications. Every repository includes a responsive browser workspace, terminal mode, domain-specific operation cards, bounded persistent journals and executable checks. Local browser access uses a temporary per-launch key, loopback/host/origin restrictions and stale-form rejection.
+
+### Try a project
+
+Install the .NET 10 SDK, clone a repository below, then run from its directory:
+
+```bash
+dotnet run --file app/DS9.cs -- --web
+```
+
+Open the loopback address in the terminal and enter the temporary key. Each README contains a synthetic example workflow and security boundaries. See the repository Actions tab for the result of its exact revision.
+
+**Scope:** local engineering demonstrations, not complete legacy migrations, multi-user services or certified production systems. Journals are plaintext; never enter real patient, student, employee, biometric or payment records. No archived third-party code, binaries or data are included.
 
 | Project | Engineering focus |
 | :-- | :-- |

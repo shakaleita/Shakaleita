@@ -47,7 +47,9 @@
 
 **18 runnable C# projects — business rules, browser workspaces, verified recovery and reviewed batch operations.**
 
-Find a C# management system for your next learning project or engineering review. Download the source directly, inspect the tests and run the real synthetic workflow. Requires the .NET 10 SDK; local demonstrations, not production systems.
+Find a C# management system for your next learning project or engineering review. Download the source directly, inspect the tests and run the real synthetic workflow. Source mode requires the .NET 10 SDK; local demonstrations, not production systems.
+
+**Portable builds:** the [Inventory Management pilot](https://github.com/shakaleita/Inventory-management/actions/runs/53211403751) has verified Windows x64 and Linux x64 downloads (temporary Actions artifacts; sign-in may be required). All 18 projects now have a portable-build workflow. [Package guide](docs/dotnet-portable-packages.md).
 
 ### Healthcare and clinic management
 

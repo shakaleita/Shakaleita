@@ -167,7 +167,9 @@ def compare(expected, actual):
     expected, actual = validate(expected), validate(actual)
     a, b = expected["files"], actual["files"]
     shared = a.keys() & b.keys()
-    changed = sorted(k for k in shared if a[k] != b[k])
+    # Optional metadata does not establish a content difference.
+    changed = sorted(k for k in shared if a[k]["size"] != b[k]["size"]
+                     or a[k]["sha256"] != b[k]["sha256"])
     missing, extra = sorted(a.keys() - b.keys()), sorted(b.keys() - a.keys())
     matched = len(shared) - len(changed)
     incomplete = bool(expected["issues"] or actual["issues"])
@@ -461,6 +463,12 @@ class Checks(unittest.TestCase):
         p = folder / name
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_bytes(value)
+    def test_optional_metadata(self):
+        self.put(self.a,"hello.txt",b"hello")
+        reference = scan(self.a)
+        reference["files"]["hello.txt"]["note"] = "archived"
+        self.assertEqual(compare(reference, scan(self.a))["status"], "MATCH")
+
     def test_match(self):
         for p in (self.a,self.b): self.put(p,"x/hello.txt",b"hello")
         self.assertEqual(compare_dirs(self.a,self.b)["status"],"MATCH")

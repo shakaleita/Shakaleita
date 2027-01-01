@@ -150,6 +150,10 @@ A selection of six working demonstrations spanning collaboration, commerce, sche
 </tr>
 </table>
 
+## Latest engineering milestone
+
+All 39 public project repositories have received targeted workflow improvements across two development rounds, including the separate disabled legacy integration's offline lab. Explore batch planning, transactional updates, recovery previews, message catch-up and operational reviews. Three local web interfaces now expose reviewed bulk changes. [Workflow upgrades and how to use them](docs/workflow-upgrades.md).
+
 ## Portfolio insights
 
 A visual overview of the **39 public code repositories** by project area and primary technology stack. These figures describe the portfolio, not traffic, customer usage or business performance.

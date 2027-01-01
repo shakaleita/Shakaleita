@@ -14,7 +14,7 @@
 <a href="#featured-projects"><strong>Featured work</strong></a> &nbsp;·&nbsp;
 <a href="#portfolio-insights"><strong>Portfolio insights</strong></a> &nbsp;·&nbsp;
 <a href="#engineering-workflows"><strong>Engineering workflows</strong></a> &nbsp;·&nbsp;
-<a href="#project-directory"><strong>All projects</strong></a> &nbsp;·&nbsp; <a href="#net-engineering-lab"><strong>.NET lab</strong></a> &nbsp;·&nbsp;
+<a href="#project-directory"><strong>All projects</strong></a> &nbsp;·&nbsp; <a href="#c-and-net-engineering-collection"><strong>.NET lab</strong></a> &nbsp;·&nbsp;
 <a href="#engineering-notes"><strong>Engineering notes</strong></a>
 
 </div>
@@ -42,6 +42,69 @@
 </table>
 
 <sub>Portfolio scope: local demos, MVPs and engineering reviews. No production-deployment, independently audited security or customer-usage claims are implied by these examples.</sub>
+
+## C# and .NET engineering collection
+
+**18 runnable C# projects — business rules, browser workspaces, verified recovery and reviewed batch operations.**
+
+Find a C# management system for your next learning project or engineering review. Download the source directly, inspect the tests and run the real synthetic workflow. Requires the .NET 10 SDK; local demonstrations, not production systems.
+
+### Healthcare and clinic management
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/shakaleita/Clinic-management-system"><img width="380" src="https://raw.githubusercontent.com/shakaleita/Clinic-management-system/main/docs/portfolio-cover.svg" alt="Clinic Management workflow diagram"/></a><br/><strong><a href="https://github.com/shakaleita/Clinic-management-system">Clinic Management</a></strong><br/>Practitioner · Time slot · Conflict check<br/><sub>C# · .NET 10</sub><br/><a href="https://github.com/shakaleita/Clinic-management-system/archive/refs/heads/main.zip"><strong>Download source ZIP</strong></a> · <a href="https://github.com/shakaleita/Clinic-management-system/blob/main/README.md">Guide</a> · <a href="https://github.com/shakaleita/Clinic-management-system/actions">Tests</a></td>
+<td width="50%" valign="top"><a href="https://github.com/shakaleita/Dental-clinic-management"><img width="380" src="https://raw.githubusercontent.com/shakaleita/Dental-clinic-management/main/docs/portfolio-cover.svg" alt="Dental Clinic workflow diagram"/></a><br/><strong><a href="https://github.com/shakaleita/Dental-clinic-management">Dental Clinic</a></strong><br/>Treatment items · Quantities · Estimate<br/><sub>C# · .NET 10</sub><br/><a href="https://github.com/shakaleita/Dental-clinic-management/archive/refs/heads/main.zip"><strong>Download source ZIP</strong></a> · <a href="https://github.com/shakaleita/Dental-clinic-management/blob/main/README.md">Guide</a> · <a href="https://github.com/shakaleita/Dental-clinic-management/actions">Tests</a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/shakaleita/Doctor-patient-portal"><img width="380" src="https://raw.githubusercontent.com/shakaleita/Doctor-patient-portal/main/docs/portfolio-cover.svg" alt="Doctor–Patient Portal workflow diagram"/></a><br/><strong><a href="https://github.com/shakaleita/Doctor-patient-portal">Doctor–Patient Portal</a></strong><br/>Access grant · Expiry · Revocation<br/><sub>C# · .NET 10</sub><br/><a href="https://github.com/shakaleita/Doctor-patient-portal/archive/refs/heads/main.zip"><strong>Download source ZIP</strong></a> · <a href="https://github.com/shakaleita/Doctor-patient-portal/blob/main/README.md">Guide</a> · <a href="https://github.com/shakaleita/Doctor-patient-portal/actions">Tests</a></td>
+<td width="50%" valign="top"><a href="https://github.com/shakaleita/Hospital-management-system"><img width="380" src="https://raw.githubusercontent.com/shakaleita/Hospital-management-system/main/docs/portfolio-cover.svg" alt="Hospital Management workflow diagram"/></a><br/><strong><a href="https://github.com/shakaleita/Hospital-management-system">Hospital Management</a></strong><br/>Beds · Stay allocation · Availability<br/><sub>C# · .NET 10</sub><br/><a href="https://github.com/shakaleita/Hospital-management-system/archive/refs/heads/main.zip"><strong>Download source ZIP</strong></a> · <a href="https://github.com/shakaleita/Hospital-management-system/blob/main/README.md">Guide</a> · <a href="https://github.com/shakaleita/Hospital-management-system/actions">Tests</a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/shakaleita/Medical-management-system"><img width="380" src="https://raw.githubusercontent.com/shakaleita/Medical-management-system/main/docs/portfolio-cover.svg" alt="Medical Management workflow diagram"/></a><br/><strong><a href="https://github.com/shakaleita/Medical-management-system">Medical Management</a></strong><br/>Receipts · Stock issues · Balance<br/><sub>C# · .NET 10</sub><br/><a href="https://github.com/shakaleita/Medical-management-system/archive/refs/heads/main.zip"><strong>Download source ZIP</strong></a> · <a href="https://github.com/shakaleita/Medical-management-system/blob/main/README.md">Guide</a> · <a href="https://github.com/shakaleita/Medical-management-system/actions">Tests</a></td>
+<td width="50%" valign="top"><a href="https://github.com/shakaleita/Healthcare-management-platform"><img width="380" src="https://raw.githubusercontent.com/shakaleita/Healthcare-management-platform/main/docs/portfolio-cover.svg" alt="Healthcare Management workflow diagram"/></a><br/><strong><a href="https://github.com/shakaleita/Healthcare-management-platform">Healthcare Management</a></strong><br/>Care tasks · Assignment · Completion<br/><sub>C# · .NET 10</sub><br/><a href="https://github.com/shakaleita/Healthcare-management-platform/archive/refs/heads/main.zip"><strong>Download source ZIP</strong></a> · <a href="https://github.com/shakaleita/Healthcare-management-platform/blob/main/README.md">Guide</a> · <a href="https://github.com/shakaleita/Healthcare-management-platform/actions">Tests</a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/shakaleita/Pharmacy-point-of-sale"><img width="380" src="https://raw.githubusercontent.com/shakaleita/Pharmacy-point-of-sale/main/docs/portfolio-cover.svg" alt="Pharmacy POS workflow diagram"/></a><br/><strong><a href="https://github.com/shakaleita/Pharmacy-point-of-sale">Pharmacy POS</a></strong><br/>Products · Stock check · Sale total<br/><sub>C# · .NET 10</sub><br/><a href="https://github.com/shakaleita/Pharmacy-point-of-sale/archive/refs/heads/main.zip"><strong>Download source ZIP</strong></a> · <a href="https://github.com/shakaleita/Pharmacy-point-of-sale/blob/main/README.md">Guide</a> · <a href="https://github.com/shakaleita/Pharmacy-point-of-sale/actions">Tests</a></td>
+<td></td>
+</tr>
+</table>
+
+### Business, retail and property
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/shakaleita/Customer-relationship-management"><img width="380" src="https://raw.githubusercontent.com/shakaleita/Customer-relationship-management/main/docs/portfolio-cover.svg" alt="CRM System workflow diagram"/></a><br/><strong><a href="https://github.com/shakaleita/Customer-relationship-management">CRM System</a></strong><br/>Deals · Stage rules · Forecast<br/><sub>C# · .NET 10</sub><br/><a href="https://github.com/shakaleita/Customer-relationship-management/archive/refs/heads/main.zip"><strong>Download source ZIP</strong></a> · <a href="https://github.com/shakaleita/Customer-relationship-management/blob/main/README.md">Guide</a> · <a href="https://github.com/shakaleita/Customer-relationship-management/actions">Tests</a></td>
+<td width="50%" valign="top"><a href="https://github.com/shakaleita/Hotel-management-system"><img width="380" src="https://raw.githubusercontent.com/shakaleita/Hotel-management-system/main/docs/portfolio-cover.svg" alt="Hotel Management workflow diagram"/></a><br/><strong><a href="https://github.com/shakaleita/Hotel-management-system">Hotel Management</a></strong><br/>Rooms · Reservations · Stay pricing<br/><sub>C# · .NET 10</sub><br/><a href="https://github.com/shakaleita/Hotel-management-system/archive/refs/heads/main.zip"><strong>Download source ZIP</strong></a> · <a href="https://github.com/shakaleita/Hotel-management-system/blob/main/README.md">Guide</a> · <a href="https://github.com/shakaleita/Hotel-management-system/actions">Tests</a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/shakaleita/Inventory-management"><img width="380" src="https://raw.githubusercontent.com/shakaleita/Inventory-management/main/docs/portfolio-cover.svg" alt="Inventory Management workflow diagram"/></a><br/><strong><a href="https://github.com/shakaleita/Inventory-management">Inventory Management</a></strong><br/>Stock receipt · Transfer · Balance<br/><sub>C# · .NET 10</sub><br/><a href="https://github.com/shakaleita/Inventory-management/archive/refs/heads/main.zip"><strong>Download source ZIP</strong></a> · <a href="https://github.com/shakaleita/Inventory-management/blob/main/README.md">Guide</a> · <a href="https://github.com/shakaleita/Inventory-management/actions">Tests</a></td>
+<td width="50%" valign="top"><a href="https://github.com/shakaleita/Property-management-system"><img width="380" src="https://raw.githubusercontent.com/shakaleita/Property-management-system/main/docs/portfolio-cover.svg" alt="Property Management workflow diagram"/></a><br/><strong><a href="https://github.com/shakaleita/Property-management-system">Property Management</a></strong><br/>Property · Exclusive hold · Sale state<br/><sub>C# · .NET 10</sub><br/><a href="https://github.com/shakaleita/Property-management-system/archive/refs/heads/main.zip"><strong>Download source ZIP</strong></a> · <a href="https://github.com/shakaleita/Property-management-system/blob/main/README.md">Guide</a> · <a href="https://github.com/shakaleita/Property-management-system/actions">Tests</a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/shakaleita/Retail-point-of-sale"><img width="380" src="https://raw.githubusercontent.com/shakaleita/Retail-point-of-sale/main/docs/portfolio-cover.svg" alt="Retail POS workflow diagram"/></a><br/><strong><a href="https://github.com/shakaleita/Retail-point-of-sale">Retail POS</a></strong><br/>Stock · Checkout · Receipt<br/><sub>C# · .NET 10</sub><br/><a href="https://github.com/shakaleita/Retail-point-of-sale/archive/refs/heads/main.zip"><strong>Download source ZIP</strong></a> · <a href="https://github.com/shakaleita/Retail-point-of-sale/blob/main/README.md">Guide</a> · <a href="https://github.com/shakaleita/Retail-point-of-sale/actions">Tests</a></td>
+<td width="50%" valign="top"><a href="https://github.com/shakaleita/Sales-management-system"><img width="380" src="https://raw.githubusercontent.com/shakaleita/Sales-management-system/main/docs/portfolio-cover.svg" alt="Sales Management workflow diagram"/></a><br/><strong><a href="https://github.com/shakaleita/Sales-management-system">Sales Management</a></strong><br/>Order · Partial payment · Outstanding<br/><sub>C# · .NET 10</sub><br/><a href="https://github.com/shakaleita/Sales-management-system/archive/refs/heads/main.zip"><strong>Download source ZIP</strong></a> · <a href="https://github.com/shakaleita/Sales-management-system/blob/main/README.md">Guide</a> · <a href="https://github.com/shakaleita/Sales-management-system/actions">Tests</a></td>
+</tr>
+</table>
+
+### Education and attendance
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/shakaleita/College-management-system"><img width="380" src="https://raw.githubusercontent.com/shakaleita/College-management-system/main/docs/portfolio-cover.svg" alt="College Management workflow diagram"/></a><br/><strong><a href="https://github.com/shakaleita/College-management-system">College Management</a></strong><br/>Courses · Enrolment · Capacity<br/><sub>C# · .NET 10</sub><br/><a href="https://github.com/shakaleita/College-management-system/archive/refs/heads/main.zip"><strong>Download source ZIP</strong></a> · <a href="https://github.com/shakaleita/College-management-system/blob/main/README.md">Guide</a> · <a href="https://github.com/shakaleita/College-management-system/actions">Tests</a></td>
+<td width="50%" valign="top"><a href="https://github.com/shakaleita/Fingerprint-attendance"><img width="380" src="https://raw.githubusercontent.com/shakaleita/Fingerprint-attendance/main/docs/portfolio-cover.svg" alt="Attendance Events workflow diagram"/></a><br/><strong><a href="https://github.com/shakaleita/Fingerprint-attendance">Attendance Events</a></strong><br/>Event record · Deduplication · Presence<br/><sub>C# · .NET 10</sub><br/><a href="https://github.com/shakaleita/Fingerprint-attendance/archive/refs/heads/main.zip"><strong>Download source ZIP</strong></a> · <a href="https://github.com/shakaleita/Fingerprint-attendance/blob/main/README.md">Guide</a> · <a href="https://github.com/shakaleita/Fingerprint-attendance/actions">Tests</a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/shakaleita/Library-management-system"><img width="380" src="https://raw.githubusercontent.com/shakaleita/Library-management-system/main/docs/portfolio-cover.svg" alt="Library Management workflow diagram"/></a><br/><strong><a href="https://github.com/shakaleita/Library-management-system">Library Management</a></strong><br/>Book copy · Loan · Return<br/><sub>C# · .NET 10</sub><br/><a href="https://github.com/shakaleita/Library-management-system/archive/refs/heads/main.zip"><strong>Download source ZIP</strong></a> · <a href="https://github.com/shakaleita/Library-management-system/blob/main/README.md">Guide</a> · <a href="https://github.com/shakaleita/Library-management-system/actions">Tests</a></td>
+<td width="50%" valign="top"><a href="https://github.com/shakaleita/School-administration"><img width="380" src="https://raw.githubusercontent.com/shakaleita/School-administration/main/docs/portfolio-cover.svg" alt="School Administration workflow diagram"/></a><br/><strong><a href="https://github.com/shakaleita/School-administration">School Administration</a></strong><br/>Attendance · Corrections · History<br/><sub>C# · .NET 10</sub><br/><a href="https://github.com/shakaleita/School-administration/archive/refs/heads/main.zip"><strong>Download source ZIP</strong></a> · <a href="https://github.com/shakaleita/School-administration/blob/main/README.md">Guide</a> · <a href="https://github.com/shakaleita/School-administration/actions">Tests</a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/shakaleita/Online-teaching-system"><img width="380" src="https://raw.githubusercontent.com/shakaleita/Online-teaching-system/main/docs/portfolio-cover.svg" alt="Online Teaching workflow diagram"/></a><br/><strong><a href="https://github.com/shakaleita/Online-teaching-system">Online Teaching</a></strong><br/>Lessons · Prerequisites · Progress<br/><sub>C# · .NET 10</sub><br/><a href="https://github.com/shakaleita/Online-teaching-system/archive/refs/heads/main.zip"><strong>Download source ZIP</strong></a> · <a href="https://github.com/shakaleita/Online-teaching-system/blob/main/README.md">Guide</a> · <a href="https://github.com/shakaleita/Online-teaching-system/actions">Tests</a></td>
+<td></td>
+</tr>
+</table>
+
+[Application workspace guide and test evidence](docs/application-workspaces.md) · [Arabic edition](README.ar.md) · [.NET portfolio website](https://digitalsolution9.com/portfolio/dotnet-engineering/)
 
 ## DS9 Free Tools — useful software, free for everyone
 
@@ -99,7 +162,7 @@ dotnet run --file app/DS9.cs -- --tour
 
 Prefer a visual workspace? Launch with `--web` and select **Try the guided engineering tour**. Each project links to its CI results, setup and documented limitations.
 
-[Browse all projects](#project-directory) · [Explore all 18 .NET workspaces](#net-engineering-lab) · [Visit Digital Solution 9](https://digitalsolution9.com/)
+[Browse all projects](#project-directory) · [Explore all 18 .NET workspaces](#c-and-net-engineering-collection) · [Visit Digital Solution 9](https://digitalsolution9.com/)
 
 ## Featured projects
 
@@ -152,7 +215,7 @@ A selection of six working demonstrations spanning collaboration, commerce, sche
 
 ## Latest engineering milestone
 
-All 39 public project repositories have received targeted workflow improvements across two development rounds, including the separate disabled legacy integration's offline lab. Explore batch planning, transactional updates, recovery previews, message catch-up and operational reviews. Three local web interfaces now expose reviewed bulk changes. [Workflow upgrades and how to use them](docs/workflow-upgrades.md).
+All 39 public project repositories have received targeted workflow improvements across two development rounds, including the separate disabled legacy integration's offline lab. Explore batch planning, transactional updates, recovery previews, message catch-up and operational reviews. All 38 active applications have received user-facing workflow upgrades. [Workflow upgrades](docs/workflow-upgrades.md) · [Latest application workspace evidence](docs/application-workspaces.md).
 
 ## Portfolio insights
 
@@ -192,7 +255,7 @@ Three documented systems expressed as animated process diagrams. The movement fo
 
 ## Project directory
 
-<sub>The remaining 15 public code repositories are grouped here. Together with the six featured projects, this section covers the original 21 public projects. The eighteen .NET examples appear in the engineering lab below.</sub>
+<sub>The remaining 15 public code repositories are grouped here. Together with the six featured projects, this section covers the original 21 public projects. The eighteen .NET examples are featured at the top of this page.</sub>
 
 ### 01 — Business systems & operations
 
@@ -321,47 +384,6 @@ Products built around better access to information and smoother digital experien
 </table>
 
 <sub><strong>About BeautyFort:</strong> historical integration material includes credited third-party work. The legacy stock integration is disabled pending a security rewrite; this repository is shown as an engineering review, not as an original finished product.</sub>
-
-## .NET engineering lab
-
-**18 runnable local workspaces · C# / .NET 10 · Windows and Linux CI**
-
-The collection has progressed from domain-core examples to independent single-user local applications. Every repository includes a responsive browser workspace, terminal mode, domain-specific operation cards, bounded persistent journals, executable checks and an isolated guided engineering tour. Local browser access uses a temporary per-launch key, loopback/host/origin restrictions and stale-form rejection.
-
-### Try a project
-
-Install the .NET 10 SDK, clone a repository below, then run from its directory:
-
-```bash
-dotnet run --file app/DS9.cs -- --web
-```
-
-Open the loopback address in the terminal and enter the temporary key. Each README contains a synthetic example workflow and security boundaries. See the repository Actions tab for the result of its exact revision.
-
-**Scope:** local engineering demonstrations, not complete legacy migrations, multi-user services or certified production systems. Journals are plaintext; never enter real patient, student, employee, biometric or payment records. No archived third-party code, binaries or data are included.
-
-| Project | Engineering focus |
-| :-- | :-- |
-| [College management](https://github.com/shakaleita/College-management-system) | Capacity-safe enrolment |
-| [Clinic management](https://github.com/shakaleita/Clinic-management-system) | Appointment conflict prevention |
-| [Dental clinic](https://github.com/shakaleita/Dental-clinic-management) | Decimal-safe estimates |
-| [Doctor–patient portal](https://github.com/shakaleita/Doctor-patient-portal) | Revocable access grants |
-| [Hospital management](https://github.com/shakaleita/Hospital-management-system) | Exclusive bed allocation |
-| [Medical management](https://github.com/shakaleita/Medical-management-system) | Idempotent stock movements |
-| [Healthcare platform](https://github.com/shakaleita/Healthcare-management-platform) | Controlled task states |
-| [Pharmacy POS](https://github.com/shakaleita/Pharmacy-point-of-sale) | Stock-aware checkout |
-| [CRM](https://github.com/shakaleita/Customer-relationship-management) | Deal stages and forecasting |
-| [Fingerprint attendance](https://github.com/shakaleita/Fingerprint-attendance) | Event deduplication; no biometric capture |
-| [Hotel management](https://github.com/shakaleita/Hotel-management-system) | Room booking conflicts and stay pricing |
-| [Inventory management](https://github.com/shakaleita/Inventory-management) | Atomic stock transfers and replay protection |
-| [Library management](https://github.com/shakaleita/Library-management-system) | Exclusive book loans and overdue tracking |
-| [School administration](https://github.com/shakaleita/School-administration) | Attendance corrections and revision history |
-| [Online teaching](https://github.com/shakaleita/Online-teaching-system) | Lesson prerequisites and learner progress |
-| [Property management](https://github.com/shakaleita/Property-management-system) | Exclusive property holds and expiry |
-| [Retail POS](https://github.com/shakaleita/Retail-point-of-sale) | Idempotent checkout and stock integrity |
-| [Sales management](https://github.com/shakaleita/Sales-management-system) | Order states and partial payment reconciliation |
-
-[Explore the DS9 .NET portfolio](https://digitalsolution9.com/portfolio/dotnet-engineering/)
 
 ## Engineering notes
 
